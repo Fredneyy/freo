@@ -99,7 +99,7 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
         <button
           onClick={() => start(utvalg)}
           disabled={utvalg.length === 0}
-          className="rounded-lg bg-zinc-900 px-5 py-2.5 font-medium text-white hover:bg-zinc-700 disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+          className="rounded-lg bg-zinc-900 px-5 py-2.5 font-medium text-white enabled:hover:bg-zinc-700 disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900 dark:enabled:hover:bg-zinc-300"
         >
           Start ({Math.min(antall, utvalg.length)} spørsmål)
         </button>
