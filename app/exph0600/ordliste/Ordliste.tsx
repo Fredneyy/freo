@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { sorteringsnokkel, type Begrep } from "@/content/exph0600/kapitler";
+import { Avsnitt } from "../Avsnitt";
+
+const bokstav = (term: string) => {
+  const c = sorteringsnokkel(term)[0].toUpperCase();
+  return /\d/.test(c) ? "#" : c;
+};
+
+export default function Ordliste({ begreper }: { begreper: Begrep[] }) {
+  const [sok, setSok] = useState("");
+  const s = sok.trim().toLowerCase();
+  const treff = s
+    ? begreper.filter((b) => b.term.toLowerCase().includes(s) || b.forklaring.toLowerCase().includes(s))
+    : begreper;
+  // Termtreff først, så treff bare i forklaringen.
+  if (s) treff.sort((a, b) => Number(!a.term.toLowerCase().includes(s)) - Number(!b.term.toLowerCase().includes(s)));
+  const grupper = s ? [["Treff", treff] as const] : [...Map.groupBy(treff, (b) => bokstav(b.term))];
+
+  return (
+    <div className="space-y-6">
+      <div className="sticky top-0 z-10 -mx-4 space-y-3 bg-white/90 px-4 py-3 backdrop-blur dark:bg-zinc-950/90">
+        <input
+          type="search"
+          value={sok}
+          onChange={(e) => setSok(e.target.value)}
+          placeholder={`Søk blant ${begreper.length} begreper …`}
+          aria-label="Søk i ordlisten"
+          className="block w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"
+        />
+        {!s && (
+          <nav aria-label="Hopp til bokstav" className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-sm">
+            {grupper.map(([b]) => (
+              <a key={b} href={`#bokstav-${b}`} className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+                {b}
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+
+      {treff.length === 0 && <p className="text-zinc-600 dark:text-zinc-400">Ingen begreper matcher «{sok}».</p>}
+
+      {grupper.map(([b, liste]) => (
+        <section key={b} id={`bokstav-${b}`} className="scroll-mt-28 space-y-1">
+          <h2 className="font-mono text-sm text-zinc-500">{s ? `${liste.length} treff` : b}</h2>
+          <dl className="divide-y divide-zinc-200 dark:divide-zinc-800">
+            {liste.map((t) => (
+              <div key={t.slug + t.term} className="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt className="font-medium">{t.term}</dt>
+                <dd className="mt-1 space-y-1 text-zinc-700 sm:col-span-2 sm:mt-0 dark:text-zinc-300">
+                  <div>
+                    <Avsnitt tekst={t.forklaring} />
+                  </div>
+                  <Link href={`/exph0600/pensum/${t.slug}`} className="inline-block text-sm text-zinc-500 hover:underline">
+                    {/^\d+$/.test(t.slug) ? `Kap. ${t.slug}: ` : ""}
+                    {t.kapittel}
+                  </Link>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  );
+}

@@ -2048,3 +2048,13 @@ export const kapitler: Kapittel[] = [
 export function finnKapittel(slug: string) {
   return kapitler.find((k) => k.slug === slug);
 }
+
+export type Begrep = { term: string; forklaring: string; slug: string; kapittel: string; del: number };
+
+// Sorteringsnøkkel uten innledende anførselstegn, så «Menneskeheten» havner under M.
+export const sorteringsnokkel = (term: string) => term.replace(/^[^\p{L}\d]+/u, "");
+
+// Alle nøkkelbegreper fra alle kapitler, alfabetisk. Brukes av ordlisten og flashcards.
+export const ordliste: Begrep[] = kapitler
+  .flatMap((k) => k.begreper.map(([term, forklaring]) => ({ term, forklaring, slug: k.slug, kapittel: k.tittel, del: k.del })))
+  .sort((a, b) => sorteringsnokkel(a.term).localeCompare(sorteringsnokkel(b.term), "nb"));
