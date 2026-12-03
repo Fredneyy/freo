@@ -156,7 +156,9 @@ Velg format etter eksamensformen:
 - Spørsmålene skal teste forståelse (anvend, gjenkjenn, skill mellom), ikke navn og årstall.
 - Feilalternativene skal være plausible, gjerne begreper fra samme kapittel.
 - `forklaring` skal også si hvorfor de vanligste feilsvarene er feil.
-- Spør 10–17 per del. Del inn etter del og kapittel.
+- Minst 5 spørsmål per kapittel, flere for store kapitler. Del inn etter del og kapittel.
+- Alternativene skal være omtrent like lange og ha samme form. Det riktige svaret skal ikke kunne gjenkjennes på lengde eller presisjon: korte ned fasiten og gjør feilsvarene like konkrete.
+- Kjør `node scripts/sjekk-quiz.mjs <kode>` før commit. Den feiler hvis fasiten skiller seg ut på lengde, er lengst i over 35 % av spørsmålene, eller et kapittel har under 5 spørsmål.
 - Bruk `quizStats.ts` og `SvakeOmrader.tsx` til å vise svake områder: minst 2 svar og under 70 % riktig.
 
 **4b–c – Skriftlige øvinger** (`content/<kode>/ovelser.ts`, `_ove/Besvar.tsx`)
@@ -168,6 +170,7 @@ Velg format etter eksamensformen:
 - Samme format og varighet som den ekte eksamenen.
 - Oppgavene trekkes fra ulike deler, og klokken baseres på `start` i localStorage, så den overlever at siden lastes på nytt.
 - Fasit vises etter at brukeren har levert.
+- Er det valgfrie oppgaver (f.eks. «velg én av to caser»), viser vi alle, men brukeren velger én før svarfeltet dukker opp, slik som på eksamen.
 - Ferdig når en hel prøveeksamen kan gjennomføres på siden.
 
 ## Fase 5 – Kvalitetssikring
