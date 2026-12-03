@@ -9,7 +9,7 @@ const EVENT = "freo-proveeksamen";
 const VARIGHET = 4 * 60 * 60 * 1000;
 const PREFIX = "prove-";
 
-type Okt = { ks: string[]; caser: string[]; start: number; levert: boolean };
+type Okt = { ks: string[]; caser: string[]; valgt?: string; start: number; levert: boolean };
 
 function lagre(okt: Okt | null) {
   try {
@@ -103,7 +103,11 @@ export default function Proveeksamen({
   }
 
   const ks = okt.ks.map((id) => kortsvar.find((k) => k.id === id)).filter((k) => k !== undefined);
-  const cs = okt.caser.map((id) => caser.find((c) => c.id === id)).filter((c) => c !== undefined);
+  const cs = okt.caser
+    .filter((id) => !okt.valgt || id === okt.valgt)
+    .map((id) => caser.find((c) => c.id === id))
+    .filter((c) => c !== undefined);
+  const velger = !okt.valgt && !okt.levert;
   const felles = { titler, laast: !okt.levert, apen: okt.levert, idPrefix: PREFIX };
 
   return (
@@ -137,12 +141,26 @@ export default function Proveeksamen({
       <section className="space-y-8">
         <div>
           <h2 className="text-xl font-semibold">Del 2: Langsvar (2/3)</h2>
-          <p className="text-zinc-600 dark:text-zinc-400">Velg én av de to caseoppgavene.</p>
+          <p className="text-zinc-600 dark:text-zinc-400">
+            {velger
+              ? "Les begge casene og velg én. Du besvarer bare den du velger."
+              : "Du besvarer én av de to caseoppgavene."}
+          </p>
         </div>
-        {cs.map((c, i) => (
+        {cs.map((c) => (
           <div key={c.id} className="space-y-2">
-            <p className="text-sm text-zinc-500">Case {"AB"[i]}</p>
-            <CaseKort c={c} {...felles} />
+            <div className="flex items-baseline justify-between">
+              <p className="text-sm text-zinc-500">Case {"AB"[okt.caser.indexOf(c.id)]}</p>
+              {okt.valgt && !okt.levert && (
+                <button
+                  onClick={() => lagre({ ...okt, valgt: undefined })}
+                  className="text-sm text-zinc-500 hover:underline"
+                >
+                  Bytt case
+                </button>
+              )}
+            </div>
+            <CaseKort c={c} {...felles} velg={velger ? () => lagre({ ...okt, valgt: c.id }) : undefined} />
           </div>
         ))}
       </section>

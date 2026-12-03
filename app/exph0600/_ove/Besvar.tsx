@@ -131,7 +131,7 @@ export function KortsvarKort({ k, titler, laast, apen, idPrefix = "" }: { k: Kor
   );
 }
 
-export function CaseKort({ c, titler, laast, apen, idPrefix = "" }: { c: Case } & Felles) {
+export function CaseKort({ c, titler, laast, apen, idPrefix = "", velg }: { c: Case; velg?: () => void } & Felles) {
   const [vis, visNa] = useVis(apen);
   return (
     <div className="space-y-4">
@@ -139,35 +139,43 @@ export function CaseKort({ c, titler, laast, apen, idPrefix = "" }: { c: Case } 
         {c.tekst}
       </blockquote>
       <p className="font-medium">{c.oppgave}</p>
-      <Svarfelt
-        id={idPrefix + c.id}
-        rader={14}
-        plassholder="Skriv disposisjonen (eller hele svaret): 1) problemstilling 2) teorier 3) anvendelse 4) drøfting 5) konklusjon"
-      />
-      {vis ? (
-        <Fasit tittel="Løsningsskisse">
-          <ol className="space-y-3">
-            {c.skisse.map((s, i) => (
-              <li key={s.steg}>
-                <p className="font-medium">
-                  {i + 1}. {s.steg}
-                </p>
-                <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">{s.tekst}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="text-zinc-500">
-            Skissen er ett mulig godt svar. Andre teorier og en annen konklusjon kan være like gode hvis de er godt
-            begrunnet.
-          </p>
-          <KapLenker slugs={c.kapitler} titler={titler} />
-        </Fasit>
+      {velg ? (
+        <button onClick={velg} className={knapp}>
+          Velg denne casen
+        </button>
       ) : (
-        !laast && (
-          <button onClick={visNa} className={knapp}>
-            Vis løsningsskisse
-          </button>
-        )
+        <>
+          <Svarfelt
+            id={idPrefix + c.id}
+            rader={14}
+            plassholder="Skriv disposisjonen (eller hele svaret): 1) problemstilling 2) teorier 3) anvendelse 4) drøfting 5) konklusjon"
+          />
+          {vis ? (
+            <Fasit tittel="Løsningsskisse">
+              <ol className="space-y-3">
+                {c.skisse.map((s, i) => (
+                  <li key={s.steg}>
+                    <p className="font-medium">
+                      {i + 1}. {s.steg}
+                    </p>
+                    <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">{s.tekst}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="text-zinc-500">
+                Skissen er ett mulig godt svar. Andre teorier og en annen konklusjon kan være like gode hvis de er godt
+                begrunnet.
+              </p>
+              <KapLenker slugs={c.kapitler} titler={titler} />
+            </Fasit>
+          ) : (
+            !laast && (
+              <button onClick={visNa} className={knapp}>
+                Vis løsningsskisse
+              </button>
+            )
+          )}
+        </>
       )}
     </div>
   );
