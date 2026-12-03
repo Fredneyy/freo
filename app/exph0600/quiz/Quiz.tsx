@@ -31,11 +31,11 @@ const chip = (aktiv: boolean) =>
 
 export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler: { nr: number; tittel: string }[] }) {
   const [del, setDel] = useState<number | null>(null);
-  const [kap, setKap] = useState<string | null>(null);
+  const [kaps, setKaps] = useState<string[]>([]);
   const [antall, setAntall] = useState(10);
   const [runde, setRunde] = useState<Runde | null>(null);
 
-  const utvalg = sporsmal.filter((q) => (kap ? q.kapittel === kap : del === null || q.del === del));
+  const utvalg = sporsmal.filter((q) => (kaps.length ? kaps.includes(q.kapittel) : del === null || q.del === del));
   const kapitler = useMemo(() => {
     const m = new Map<string, string>();
     for (const q of sporsmal) if (del === null || q.del === del) m.set(q.kapittel, q.kapittelTittel);
@@ -58,33 +58,32 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Del</legend>
           <div className="flex flex-wrap gap-2">
-            <button className={chip(del === null)} onClick={() => (setDel(null), setKap(null))}>
+            <button className={chip(del === null)} onClick={() => (setDel(null), setKaps([]))}>
               Alle
             </button>
             {deler.map((d) => (
-              <button key={d.nr} className={chip(del === d.nr)} onClick={() => (setDel(d.nr), setKap(null))}>
+              <button key={d.nr} className={chip(del === d.nr)} onClick={() => (setDel(d.nr), setKaps([]))}>
                 {d.nr}. {d.tittel}
               </button>
             ))}
           </div>
         </fieldset>
 
-        <label className="block space-y-2">
-          <span className="text-sm font-medium">Kapittel</span>
-          <select
-            value={kap ?? ""}
-            onChange={(e) => setKap(e.target.value || null)}
-            className="block w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"
-          >
-            <option value="">Alle kapitler {del ? `i del ${del}` : ""}</option>
-            {kapitler.map(([slug, tittel]) => (
-              <option key={slug} value={slug}>
-                {/^\d+$/.test(slug) ? `${slug}. ` : ""}
-                {tittel}
-              </option>
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Kapitler {kaps.length ? `(${kaps.length} valgt)` : `(alle${del ? ` i del ${del}` : ""})`}</legend>
+          <div className="flex flex-wrap gap-2">
+            {kapitler.map(([slug, navn]) => (
+              <button
+                key={slug}
+                aria-pressed={kaps.includes(slug)}
+                className={chip(kaps.includes(slug))}
+                onClick={() => setKaps((k) => (k.includes(slug) ? k.filter((s) => s !== slug) : [...k, slug]))}
+              >
+                {/^\d+$/.test(slug) ? `${slug}. ` : ""}{navn}
+              </button>
             ))}
-          </select>
-        </label>
+          </div>
+        </fieldset>
 
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Antall spørsmål</legend>
