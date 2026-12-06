@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
-import { ordliste } from "@/content/exph0600/kapitler";
+import { ordlisteMedPersoner } from "@/content/exph0600/personer";
 import Ordliste from "./Ordliste";
 
 export const metadata: Metadata = { title: "Ordliste · EXPH0600" };
@@ -23,7 +23,7 @@ export default function OrdlisteSide() {
           .
         </p>
       </header>
-      <Ordliste begreper={ordliste} />
+      <Ordliste begreper={ordlisteMedPersoner} />
     </div>
   );
 }

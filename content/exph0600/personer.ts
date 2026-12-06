@@ -1,6 +1,6 @@
 // Sentrale personer per kapittel, hentet fra kapittelteksten i kapitler.ts.
 // Rene eksempler (politikere i debattekster, enkeltforskere i case) er utelatt.
-import { kapitler, type Begrep } from "./kapitler";
+import { finnKapittel, kapitler, ordliste, type Begrep } from "./kapitler";
 import type { QuizSporsmal } from "./quiz";
 
 // [navn, levetid ("" hvis ukjent), hva personen mener i akkurat dette kapitlet]
@@ -215,6 +215,7 @@ export const personer: Record<string, Person[]> = {
 };
 
 const etternavn = (navn: string) => navn.split(" ").at(-1)!;
+export const anker = (navn: string) => "p-" + navn.toLowerCase().replace(/[^\p{L}\d]+/gu, "-");
 
 // Alle personer fra alle kapitler, sortert på etternavn. Samme person i flere kapitler gir én rad per kapittel.
 export const personliste: Begrep[] = kapitler
@@ -222,6 +223,7 @@ export const personliste: Begrep[] = kapitler
     (personer[k.slug] ?? []).map(([navn, ar, mener]) => ({
       term: ar ? `${navn} (${ar})` : navn,
       sortering: etternavn(navn),
+      anker: anker(navn),
       forklaring: mener,
       slug: k.slug,
       kapittel: k.tittel,
@@ -230,9 +232,74 @@ export const personliste: Begrep[] = kapitler
   )
   .sort((a, b) => a.sortering.localeCompare(b.sortering, "nb") || a.term.localeCompare(b.term, "nb"));
 
-// «Hvem mente …?»-spørsmål til quizen, laget fra personlisten. Feilsvarene er andre personer, helst fra samme
-// kapittel og ellers samme del, slik at de er plausible. Utelatt: utsagn som røper navnet («Ockhams barberkniv»).
-// Personer som nevnes i utsagnet («Mot Singer»), eller som har samme syn i pensum (likeSyn), brukes ikke som feilsvar.
+// Teorier, lover og begreper som står i ordlisten og har en person bak seg: [begrep (eksakt som i kapitler.ts),
+// person (eksakt som i personer), navn i spørsmålet]. Navnet i spørsmålet trengs der begrepet røper personen.
+// Ukjente begreper eller personer gir feil ved bygging.
+const teorier: [begrep: string, person: string, iSporsmal?: string][] = [
+  ["Bullshit (Frankfurt)", "Harry Frankfurt", "begrepet «bullshit»"],
+  ["Teoretisk, praktisk og taus kunnskap", "Michael Polanyi", "taus kunnskap"],
+  ["Ockhams barberkniv", "Vilhelm av Ockham", "barberkniven: velg den enkleste av ellers like gode hypoteser"],
+  ["Falsifikasjonisme", "Karl Popper"],
+  ["Induksjonsproblemet (Hume)", "David Hume"],
+  ["Quine–Duhem-tesen", "Willard Van Orman Quine", "tesen om at hypoteser aldri testes alene"],
+  ["Overraskelsesprinsippet (Sober)", "Elliott Sober"],
+  ["KUDOS (Merton, 1942)", "Robert K. Merton"],
+  ["Interaktive slag (Hacking)", "Ian Hacking"],
+  ["Situert kunnskap (Haraway)", "Donna Haraway"],
+  ["Standpunktepistemologi (Harding)", "Sandra Harding"],
+  ["Paradigme (faglig matrise)", "Thomas Kuhn", "paradigmebegrepet"],
+  ["Enhetsvitenskap", "Rudolf Carnap"],
+  ["Teleologi", "Aristoteles", "det teleologiske natursynet"],
+  ["Evolusjonsteori", "Charles Darwin"],
+  ["Relativitetsteori", "Albert Einstein"],
+  ["Substansdualisme", "René Descartes"],
+  ["Interaksjonsproblemet", "Elisabeth av Böhmen"],
+  ["Multippel realisering", "Hilary Putnam"],
+  ["Utvidet sinn", "Andy Clark"],
+  ["Kunnskapsargumentet (Jackson)", "Frank Jackson"],
+  ["Kyborg (Haraway)", "Donna Haraway"],
+  ["Er/bør-problemet (Humes lov)", "David Hume", "er/bør-problemet"],
+  ["Lykke (Bentham)", "Jeremy Bentham", "lykke som nytelse og fravær av smerte"],
+  ["Mills kvalitative skille", "John Stuart Mill", "skillet mellom høyere og lavere gleder"],
+  ["Preferanseutilitarisme", "Richard M. Hare"],
+  ["Artssjåvinisme (Singer)", "Peter Singer"],
+  ["Moralsk flaks", "Thomas Nagel"],
+  ["Kategorisk imperativ", "Immanuel Kant"],
+  ["Dydsregler (Hursthouse)", "Rosalind Hursthouse"],
+  ["«En tanke for mye» (Williams)", "Bernard Williams"],
+  ["Skadeprinsippet", "John Stuart Mill"],
+  ["Ikke-dominans", "Mary Wollstonecraft"],
+  ["Egalitær liberal feminisme (Okin)", "Susan Moller Okin"],
+  ["Holistisk liberalisme", "Charles Taylor"],
+  ["Kapabilitet", "Martha Nussbaum", "kapabilitetstilnærmingen"],
+  ["Deliberativt demokrati (Habermas)", "Jürgen Habermas"],
+  ["Ekspert (Goldman)", "Alvin Goldman", "definisjonen av en ekspert"],
+  ["Den usynlige hånd", "Adam Smith"],
+  ["Allmenningens tragedie", "Garrett Hardin"],
+  ["Bærekraftig utvikling", "Gro Harlem Brundtland"],
+  ["Den triple bunnlinja (Elkington)", "John Elkington"],
+  ["Turingtesten (imitasjonsspillet)", "Alan Turing", "imitasjonsspillet"],
+  ["Det kinesiske rommet (Searle)", "John Searle"],
+  ["Livsverden (Dreyfus)", "Hubert Dreyfus", "kritikken av KI for å mangle en livsverden"],
+  ["Regelfølging (Wittgenstein)", "Ludwig Wittgenstein", "tanken om at privat regelfølging er umulig"],
+  ["Hans Jonas' ansvarsetikk", "Hans Jonas", "ansvarsetikken for fremtidige generasjoner"],
+];
+
+const levetid = new Map(Object.values(personer).flat().map(([navn, ar]) => [navn, ar]));
+
+// Ordlisten med lenke fra begrepet til personen bak det.
+export const ordlisteMedPersoner: Begrep[] = ordliste.map((b) => {
+  const t = teorier.find(([begrep]) => begrep === b.term);
+  return t ? { ...b, person: { navn: t[1], anker: anker(t[1]) } } : b;
+});
+for (const [begrep, navn] of teorier) {
+  if (!ordliste.some((b) => b.term === begrep)) throw new Error(`Ukjent begrep i teorier: ${begrep}`);
+  if (!levetid.has(navn)) throw new Error(`Ukjent person i teorier: ${navn}`);
+}
+
+// Quizspørsmål om personer. Feilsvarene er andre personer, helst fra samme kapittel og ellers samme del, slik at
+// de er plausible. Personer som nevnes i teksten («Mot Singer»), eller som har samme syn i pensum (likeSyn),
+// brukes ikke som feilsvar. Alle id-er starter med «hvem-», som quizen bruker til typefilteret.
 const likeSyn = [
   ["Quine", "Duhem"],
   ["Latour", "Woolgar"],
@@ -249,26 +316,41 @@ const likeSyn = [
 ];
 const sammeSyn = (a: string, b: string) =>
   likeSyn.some((g) => g.includes(etternavn(a)) && g.includes(etternavn(b)));
-export const hvemMente: QuizSporsmal[] = kapitler.flatMap((k) =>
-  (personer[k.slug] ?? []).flatMap(([navn, ar, mener], i) => {
-    const nevnt = (n: string) => mener.toLowerCase().includes(etternavn(n).toLowerCase());
-    if (nevnt(navn)) return [];
-    const navnFra = (ks: typeof kapitler) => ks.flatMap((x) => (personer[x.slug] ?? []).map(([n]) => n));
-    const rot = <T,>(xs: T[]) => [...xs.slice(i % (xs.length || 1)), ...xs.slice(0, i % (xs.length || 1))];
-    const kandidater = [
-      ...rot(navnFra([k])),
-      ...rot(navnFra(kapitler.filter((x) => x.del === k.del && x !== k))),
-      ...rot(navnFra(kapitler.filter((x) => x.del !== k.del))),
-    ];
-    const feil = [...new Set(kandidater)].filter((n) => n !== navn && !nevnt(n) && !sammeSyn(n, navn)).slice(0, 3);
-    return [
-      {
-        id: `hvem-${k.slug}-${navn}`,
-        kapittel: k.slug,
-        sporsmal: `Hvem mente dette? «${mener}»`,
-        alternativer: [navn, ...feil] as QuizSporsmal["alternativer"],
-        forklaring: `${navn}${ar ? ` (${ar})` : ""}.`,
-      },
-    ];
+
+function sporsmal(id: string, slug: string, navn: string, tekst: string, sp: string, i: number): QuizSporsmal[] {
+  const nevnt = (n: string) => tekst.toLowerCase().includes(etternavn(n).toLowerCase());
+  if (nevnt(navn)) return []; // teksten røper svaret
+  const k = finnKapittel(slug)!;
+  const navnFra = (ks: typeof kapitler) => ks.flatMap((x) => (personer[x.slug] ?? []).map(([n]) => n));
+  const rot = <T,>(xs: T[]) => [...xs.slice(i % (xs.length || 1)), ...xs.slice(0, i % (xs.length || 1))];
+  const kandidater = [
+    ...rot(navnFra([k])),
+    ...rot(navnFra(kapitler.filter((x) => x.del === k.del && x !== k))),
+    ...rot(navnFra(kapitler.filter((x) => x.del !== k.del))),
+  ];
+  const feil = [...new Set(kandidater)].filter((n) => n !== navn && !nevnt(n) && !sammeSyn(n, navn)).slice(0, 3);
+  const ar = levetid.get(navn);
+  return [
+    {
+      id,
+      kapittel: slug,
+      sporsmal: sp,
+      alternativer: [navn, ...feil] as QuizSporsmal["alternativer"],
+      forklaring: `${navn}${ar ? ` (${ar})` : ""}.`,
+    },
+  ];
+}
+
+// «Hvem mente dette? «…»» fra personlisten, og «Hvem står bak …?» fra teoriene.
+export const hvemMente: QuizSporsmal[] = [
+  ...kapitler.flatMap((k) =>
+    (personer[k.slug] ?? []).flatMap(([navn, , mener], i) =>
+      sporsmal(`hvem-${k.slug}-${navn}`, k.slug, navn, mener, `Hvem mente dette? «${mener}»`, i),
+    ),
+  ),
+  ...teorier.flatMap(([begrep, navn, iSporsmal], i) => {
+    const b = ordliste.find((x) => x.term === begrep)!;
+    const tittel = iSporsmal ?? begrep.replace(/ \([^)]*\)$/, "").replace(/^(\P{L}*)(\p{Lu})(?=\p{Ll})/u, (_, a, b) => a + b.toLowerCase());
+    return sporsmal(`hvem-bak-${begrep}`, b.slug, navn, tittel, `Hvem står bak ${tittel}?`, i);
   }),
-);
+];

@@ -50,8 +50,18 @@ export default function Ordliste({ begreper, hva = "begreper" }: { begreper: Beg
           <h2 className="font-mono text-sm text-zinc-500">{s ? `${liste.length} treff` : b}</h2>
           <dl className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {[...Map.groupBy(liste, (t) => t.term)].map(([term, rader]) => (
-              <div key={term} className="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-medium">{term}</dt>
+              <div key={term} id={rader[0].anker} className="scroll-mt-28 py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt>
+                  <span className="font-medium">{term}</span>
+                  {rader[0].person && (
+                    <Link
+                      href={`/exph0600/personer#${rader[0].person.anker}`}
+                      className="block text-sm text-zinc-500 hover:underline"
+                    >
+                      {rader[0].person.navn}
+                    </Link>
+                  )}
+                </dt>
                 <dd className="mt-1 space-y-3 text-zinc-700 sm:col-span-2 sm:mt-0 dark:text-zinc-300">
                   {rader.map((t) => (
                     <div key={t.slug} className="space-y-1">

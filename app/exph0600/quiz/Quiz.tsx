@@ -65,7 +65,7 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
               [
                 ["alle", "Alle"],
                 ["begreper", "Begreper og teorier"],
-                ["hvem", "Hvem mente …?"],
+                ["hvem", "Hvem mente / står bak …?"],
               ] as const
             ).map(([t, navn]) => (
               <button key={t} className={chip(type === t)} onClick={() => (setType(t), setKaps([]))}>

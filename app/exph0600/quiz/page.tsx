@@ -24,7 +24,7 @@ export default function QuizSide() {
         </Link>
         <h1 className="text-3xl font-semibold tracking-tight">Quiz</h1>
         <p className="text-zinc-600 dark:text-zinc-400">
-          {sporsmal.length} flervalgsspørsmål om begrepsforståelse og «hvem mente …?». Velg type, del eller kapittel, svar, og les forklaringen.
+          {sporsmal.length} flervalgsspørsmål om begrepsforståelse og «hvem mente / står bak …?». Velg type, del eller kapittel, svar, og les forklaringen.
           Resultatene lagres i nettleseren din og vises som svake områder på emnesiden.
         </p>
       </header>
