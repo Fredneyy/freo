@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { deler, finnKapittel, kapitler } from "@/content/exph0600/kapitler";
+import { personer } from "@/content/exph0600/personer";
 import { Avsnitt } from "../../Avsnitt";
 import { diagrammer } from "./diagrammer";
 
@@ -68,6 +69,28 @@ export default async function KapittelSide({ params }: PageProps<"/exph0600/pens
           ))}
         </dl>
       </section>
+
+      {personer[k.slug] && (
+        <section className="space-y-3">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-xl font-semibold">Sentrale personer</h2>
+            <Link href="/exph0600/personer" className="text-sm text-zinc-500 hover:underline">
+              Alle personer
+            </Link>
+          </div>
+          <dl className="divide-y divide-zinc-200 dark:divide-zinc-800">
+            {personer[k.slug].map(([navn, ar, mener]) => (
+              <div key={navn} className="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt>
+                  <span className="font-medium">{navn}</span>
+                  {ar && <span className="block text-sm text-zinc-500">{ar}</span>}
+                </dt>
+                <dd className="mt-1 text-zinc-700 sm:col-span-2 sm:mt-0 dark:text-zinc-300">{mener}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Teorier og poenger</h2>

@@ -2049,7 +2049,8 @@ export function finnKapittel(slug: string) {
   return kapitler.find((k) => k.slug === slug);
 }
 
-export type Begrep = { term: string; forklaring: string; slug: string; kapittel: string; del: number };
+// sortering: valgfri nøkkel for bokstavgruppen (etternavn i personlisten).
+export type Begrep = { term: string; forklaring: string; slug: string; kapittel: string; del: number; sortering?: string };
 
 // Sorteringsnøkkel uten innledende anførselstegn, så «Menneskeheten» havner under M.
 export const sorteringsnokkel = (term: string) => term.replace(/^[^\p{L}\d]+/u, "");

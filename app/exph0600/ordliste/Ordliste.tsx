@@ -10,7 +10,8 @@ const bokstav = (term: string) => {
   return /\d/.test(c) ? "#" : c;
 };
 
-export default function Ordliste({ begreper }: { begreper: Begrep[] }) {
+// Brukes også av personlisten (hva="personer"). Rader med samme term (samme person i flere kapitler) slås sammen.
+export default function Ordliste({ begreper, hva = "begreper" }: { begreper: Begrep[]; hva?: string }) {
   const [sok, setSok] = useState("");
   const s = sok.trim().toLowerCase();
   const treff = s
@@ -18,7 +19,7 @@ export default function Ordliste({ begreper }: { begreper: Begrep[] }) {
     : begreper;
   // Termtreff først, så treff bare i forklaringen.
   if (s) treff.sort((a, b) => Number(!a.term.toLowerCase().includes(s)) - Number(!b.term.toLowerCase().includes(s)));
-  const grupper = s ? [["Treff", treff] as const] : [...Map.groupBy(treff, (b) => bokstav(b.term))];
+  const grupper = s ? [["Treff", treff] as const] : [...Map.groupBy(treff, (b) => bokstav(b.sortering ?? b.term))];
 
   return (
     <div className="space-y-6">
@@ -27,8 +28,8 @@ export default function Ordliste({ begreper }: { begreper: Begrep[] }) {
           type="search"
           value={sok}
           onChange={(e) => setSok(e.target.value)}
-          placeholder={`Søk blant ${begreper.length} begreper …`}
-          aria-label="Søk i ordlisten"
+          placeholder={`Søk blant ${new Set(begreper.map((b) => b.term)).size} ${hva} …`}
+          aria-label={`Søk blant ${hva}`}
           className="block w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"
         />
         {!s && (
@@ -42,23 +43,27 @@ export default function Ordliste({ begreper }: { begreper: Begrep[] }) {
         )}
       </div>
 
-      {treff.length === 0 && <p className="text-zinc-600 dark:text-zinc-400">Ingen begreper matcher «{sok}».</p>}
+      {treff.length === 0 && <p className="text-zinc-600 dark:text-zinc-400">Ingen {hva} matcher «{sok}».</p>}
 
       {grupper.map(([b, liste]) => (
         <section key={b} id={`bokstav-${b}`} className="scroll-mt-28 space-y-1">
           <h2 className="font-mono text-sm text-zinc-500">{s ? `${liste.length} treff` : b}</h2>
           <dl className="divide-y divide-zinc-200 dark:divide-zinc-800">
-            {liste.map((t) => (
-              <div key={t.slug + t.term} className="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-medium">{t.term}</dt>
-                <dd className="mt-1 space-y-1 text-zinc-700 sm:col-span-2 sm:mt-0 dark:text-zinc-300">
-                  <div>
-                    <Avsnitt tekst={t.forklaring} />
-                  </div>
-                  <Link href={`/exph0600/pensum/${t.slug}`} className="inline-block text-sm text-zinc-500 hover:underline">
-                    {/^\d+$/.test(t.slug) ? `Kap. ${t.slug}: ` : ""}
-                    {t.kapittel}
-                  </Link>
+            {[...Map.groupBy(liste, (t) => t.term)].map(([term, rader]) => (
+              <div key={term} className="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt className="font-medium">{term}</dt>
+                <dd className="mt-1 space-y-3 text-zinc-700 sm:col-span-2 sm:mt-0 dark:text-zinc-300">
+                  {rader.map((t) => (
+                    <div key={t.slug} className="space-y-1">
+                      <div>
+                        <Avsnitt tekst={t.forklaring} />
+                      </div>
+                      <Link href={`/exph0600/pensum/${t.slug}`} className="inline-block text-sm text-zinc-500 hover:underline">
+                        {/^\d+$/.test(t.slug) ? `Kap. ${t.slug}: ` : ""}
+                        {t.kapittel}
+                      </Link>
+                    </div>
+                  ))}
                 </dd>
               </div>
             ))}

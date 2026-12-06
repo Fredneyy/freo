@@ -21,6 +21,7 @@ const seksjoner = [
   },
   { href: "/exph0600/quiz", tittel: "Quiz", tekst: "Flervalgsspørsmål per del og kapittel." },
   { href: "/exph0600/ordliste", tittel: "Ordliste", tekst: "Alle nøkkelbegreper fra pensum, alfabetisk og søkbart." },
+  { href: "/exph0600/personer", tittel: "Personer", tekst: "Hvem mente hva? Alle sentrale personer, med årstall og kapittel." },
   { href: "/exph0600/flashcards", tittel: "Flashcards", tekst: "Øv på begrepene med kort du snur, del for del." },
   { href: "/exph0600/kortsvar", tittel: "Kortsvar", tekst: "Skriv svar og sammenlign med modellsvar og sjekkliste." },
   { href: "/exph0600/case", tittel: "Caseoppgaver", tekst: "Seks caser med løsningsskisse etter guidens fem steg." },
