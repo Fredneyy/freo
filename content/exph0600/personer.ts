@@ -221,7 +221,8 @@ export const anker = (navn: string) => "p-" + navn.toLowerCase().replace(/[^\p{L
 export const personliste: Begrep[] = kapitler
   .flatMap((k) =>
     (personer[k.slug] ?? []).map(([navn, ar, mener]) => ({
-      term: ar ? `${navn} (${ar})` : navn,
+      term: navn,
+      ar,
       sortering: etternavn(navn),
       anker: anker(navn),
       forklaring: mener,

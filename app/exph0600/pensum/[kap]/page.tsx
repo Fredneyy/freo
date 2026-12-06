@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { deler, finnKapittel, kapitler } from "@/content/exph0600/kapitler";
 import { personer } from "@/content/exph0600/personer";
+import { sammenligninger } from "@/content/exph0600/sammenligninger";
 import { Avsnitt } from "../../Avsnitt";
 import { diagrammer } from "./diagrammer";
 
@@ -41,6 +42,13 @@ export default async function KapittelSide({ params }: PageProps<"/exph0600/pens
           {k.kilde}
           {k.forelesning && ` · Forelesning ${k.forelesning.join(", ")}`}
         </p>
+        {sammenligninger
+          .filter((s) => s.kapitler.includes(k.slug))
+          .map((s) => (
+            <Link key={s.id} href={`/exph0600/sammenligning#${s.id}`} className="block text-sm text-zinc-500 underline">
+              Sammenligning: {s.tittel}
+            </Link>
+          ))}
       </header>
 
       <section className="rounded-xl bg-zinc-100 p-5 leading-relaxed dark:bg-zinc-900">
@@ -83,7 +91,7 @@ export default async function KapittelSide({ params }: PageProps<"/exph0600/pens
               <div key={navn} className="py-3 sm:grid sm:grid-cols-3 sm:gap-4">
                 <dt>
                   <span className="font-medium">{navn}</span>
-                  {ar && <span className="block text-sm text-zinc-500">{ar}</span>}
+                  {ar && <span className="block text-sm text-zinc-400 dark:text-zinc-500">{ar}</span>}
                 </dt>
                 <dd className="mt-1 text-zinc-700 sm:col-span-2 sm:mt-0 dark:text-zinc-300">{mener}</dd>
               </div>

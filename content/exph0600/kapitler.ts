@@ -2057,6 +2057,7 @@ export type Begrep = {
   del: number;
   sortering?: string; // nøkkel for bokstavgruppen (etternavn i personlisten)
   anker?: string; // id for lenker til raden (personlisten)
+  ar?: string; // levetid, vises nedtonet under navnet (personlisten)
   person?: { navn: string; anker: string }; // personen bak begrepet, lenke til personlisten
 };
 

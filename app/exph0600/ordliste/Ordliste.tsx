@@ -53,6 +53,7 @@ export default function Ordliste({ begreper, hva = "begreper" }: { begreper: Beg
               <div key={term} id={rader[0].anker} className="scroll-mt-28 py-3 sm:grid sm:grid-cols-3 sm:gap-4">
                 <dt>
                   <span className="font-medium">{term}</span>
+                  {rader[0].ar && <span className="block text-sm text-zinc-400 dark:text-zinc-500">{rader[0].ar}</span>}
                   {rader[0].person && (
                     <Link
                       href={`/exph0600/personer#${rader[0].person.anker}`}

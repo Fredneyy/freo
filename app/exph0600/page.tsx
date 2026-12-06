@@ -19,6 +19,11 @@ const seksjoner = [
     tittel: "Eksamensguide",
     tekst: "Slik svarer du på kortsvar og caseoppgaven, tidsbruk og leseplan.",
   },
+  {
+    href: "/exph0600/sammenligning",
+    tittel: "Sammenligninger",
+    tekst: "Etikkteoriene, teknologisynene, Popper og Kuhn m.fl. side om side, til drøftingen i casen.",
+  },
   { href: "/exph0600/quiz", tittel: "Quiz", tekst: "Flervalgsspørsmål per del og kapittel." },
   { href: "/exph0600/ordliste", tittel: "Ordliste", tekst: "Alle nøkkelbegreper fra pensum, alfabetisk og søkbart." },
   { href: "/exph0600/personer", tittel: "Personer", tekst: "Hvem mente hva? Alle sentrale personer, med årstall og kapittel." },
