@@ -29,7 +29,17 @@ const hoved =
 
 const kapNavn = (b: Begrep) => `${/^\d+$/.test(b.slug) ? `Kap. ${b.slug}: ` : ""}${b.kapittel}`;
 
-export default function Flashcards({ begreper, deler }: { begreper: Begrep[]; deler: { nr: number; tittel: string }[] }) {
+export default function Flashcards({
+  begreper: alleBegreper,
+  personer,
+  deler,
+}: {
+  begreper: Begrep[];
+  personer: Begrep[];
+  deler: { nr: number; tittel: string }[];
+}) {
+  const [kortstokk, setKortstokk] = useState<"begreper" | "personer">("begreper");
+  const begreper = kortstokk === "personer" ? personer : alleBegreper;
   const [del, setDel] = useState<number | null>(null);
   const [kaps, setKaps] = useState<string[]>([]);
   const [termForst, setTermForst] = useState(true);
@@ -73,6 +83,18 @@ export default function Flashcards({ begreper, deler }: { begreper: Begrep[]; de
     return (
       <div className="space-y-6">
         <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Kortstokk</legend>
+          <div className="flex gap-2">
+            <button className={chip(kortstokk === "begreper")} onClick={() => (setKortstokk("begreper"), setKaps([]))}>
+              Begreper
+            </button>
+            <button className={chip(kortstokk === "personer")} onClick={() => (setKortstokk("personer"), setKaps([]))}>
+              Personer
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Del</legend>
           <div className="flex flex-wrap gap-2">
             <button className={chip(del === null)} onClick={() => (setDel(null), setKaps([]))}>
@@ -106,10 +128,10 @@ export default function Flashcards({ begreper, deler }: { begreper: Begrep[]; de
           <legend className="text-sm font-medium">Vis først</legend>
           <div className="flex gap-2">
             <button className={chip(termForst)} onClick={() => setTermForst(true)}>
-              Begrep
+              {kortstokk === "personer" ? "Person" : "Begrep"}
             </button>
             <button className={chip(!termForst)} onClick={() => setTermForst(false)}>
-              Forklaring
+              {kortstokk === "personer" ? "Hva hen mente" : "Forklaring"}
             </button>
           </div>
         </fieldset>

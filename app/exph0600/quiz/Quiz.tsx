@@ -33,14 +33,17 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
   const [del, setDel] = useState<number | null>(null);
   const [kaps, setKaps] = useState<string[]>([]);
   const [antall, setAntall] = useState(10);
+  const [type, setType] = useState<"alle" | "begreper" | "hvem">("alle");
   const [runde, setRunde] = useState<Runde | null>(null);
 
-  const utvalg = sporsmal.filter((q) => (kaps.length ? kaps.includes(q.kapittel) : del === null || q.del === del));
+  // «Hvem mente …?»-spørsmålene har id som starter med «hvem-» (se personer.ts).
+  const avType = sporsmal.filter((q) => type === "alle" || q.id.startsWith("hvem-") === (type === "hvem"));
+  const utvalg = avType.filter((q) => (kaps.length ? kaps.includes(q.kapittel) : del === null || q.del === del));
   const kapitler = useMemo(() => {
     const m = new Map<string, string>();
-    for (const q of sporsmal) if (del === null || q.del === del) m.set(q.kapittel, q.kapittelTittel);
+    for (const q of avType) if (del === null || q.del === del) m.set(q.kapittel, q.kapittelTittel);
     return [...m];
-  }, [sporsmal, del]);
+  }, [avType, del]);
 
   function start(fra: Sporsmal[]) {
     const items = stokk(fra)
@@ -55,6 +58,23 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
   if (!runde) {
     return (
       <div className="space-y-6">
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Type</legend>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["alle", "Alle"],
+                ["begreper", "Begreper og teorier"],
+                ["hvem", "Hvem mente …?"],
+              ] as const
+            ).map(([t, navn]) => (
+              <button key={t} className={chip(type === t)} onClick={() => (setType(t), setKaps([]))}>
+                {navn}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Del</legend>
           <div className="flex flex-wrap gap-2">

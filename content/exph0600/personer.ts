@@ -1,6 +1,7 @@
 // Sentrale personer per kapittel, hentet fra kapittelteksten i kapitler.ts.
 // Rene eksempler (politikere i debattekster, enkeltforskere i case) er utelatt.
 import { kapitler, type Begrep } from "./kapitler";
+import type { QuizSporsmal } from "./quiz";
 
 // [navn, levetid ("" hvis ukjent), hva personen mener i akkurat dette kapitlet]
 export type Person = [navn: string, ar: string, mener: string];
@@ -228,3 +229,46 @@ export const personliste: Begrep[] = kapitler
     })),
   )
   .sort((a, b) => a.sortering.localeCompare(b.sortering, "nb") || a.term.localeCompare(b.term, "nb"));
+
+// «Hvem mente …?»-spørsmål til quizen, laget fra personlisten. Feilsvarene er andre personer, helst fra samme
+// kapittel og ellers samme del, slik at de er plausible. Utelatt: utsagn som røper navnet («Ockhams barberkniv»).
+// Personer som nevnes i utsagnet («Mot Singer»), eller som har samme syn i pensum (likeSyn), brukes ikke som feilsvar.
+const likeSyn = [
+  ["Quine", "Duhem"],
+  ["Latour", "Woolgar"],
+  ["Hurley", "Noë"],
+  ["Ihde", "Verbeek", "Latour", "Barad"],
+  ["Cartwright", "Dupré"],
+  ["Clark", "Chalmers"],
+  ["Sen", "Nussbaum"],
+  ["Christensen", "Nussbaum"],
+  ["Rousseau", "Kant"],
+  ["Husserl", "Merleau-Ponty"],
+  ["Galilei", "Descartes", "Newton"],
+  ["Schweitzer", "Taylor"],
+];
+const sammeSyn = (a: string, b: string) =>
+  likeSyn.some((g) => g.includes(etternavn(a)) && g.includes(etternavn(b)));
+export const hvemMente: QuizSporsmal[] = kapitler.flatMap((k) =>
+  (personer[k.slug] ?? []).flatMap(([navn, ar, mener], i) => {
+    const nevnt = (n: string) => mener.toLowerCase().includes(etternavn(n).toLowerCase());
+    if (nevnt(navn)) return [];
+    const navnFra = (ks: typeof kapitler) => ks.flatMap((x) => (personer[x.slug] ?? []).map(([n]) => n));
+    const rot = <T,>(xs: T[]) => [...xs.slice(i % (xs.length || 1)), ...xs.slice(0, i % (xs.length || 1))];
+    const kandidater = [
+      ...rot(navnFra([k])),
+      ...rot(navnFra(kapitler.filter((x) => x.del === k.del && x !== k))),
+      ...rot(navnFra(kapitler.filter((x) => x.del !== k.del))),
+    ];
+    const feil = [...new Set(kandidater)].filter((n) => n !== navn && !nevnt(n) && !sammeSyn(n, navn)).slice(0, 3);
+    return [
+      {
+        id: `hvem-${k.slug}-${navn}`,
+        kapittel: k.slug,
+        sporsmal: `Hvem mente dette? «${mener}»`,
+        alternativer: [navn, ...feil] as QuizSporsmal["alternativer"],
+        forklaring: `${navn}${ar ? ` (${ar})` : ""}.`,
+      },
+    ];
+  }),
+);

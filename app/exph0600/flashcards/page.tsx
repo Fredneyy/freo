@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { deler, ordliste } from "@/content/exph0600/kapitler";
+import { personliste } from "@/content/exph0600/personer";
 import Flashcards from "./Flashcards";
 
 export const metadata: Metadata = { title: "Flashcards · EXPH0600" };
@@ -20,11 +21,15 @@ export default function FlashcardsSide() {
           <Link href="/exph0600/ordliste" className="underline">
             ordlisten
           </Link>{" "}
-          som kort. Prøv å forklare begrepet før du snur, og marker om du kunne det. Til slutt kan du øve på de du
-          ikke kunne.
+          og{" "}
+          <Link href="/exph0600/personer" className="underline">
+            personene
+          </Link>{" "}
+          som kort. Prøv å svare før du snur, og marker om du kunne det. Til slutt kan du øve på de du ikke kunne. Med
+          personer og «Hva hen mente» først øver du på «hvem mente …?».
         </p>
       </header>
-      <Flashcards begreper={ordliste} deler={deler.map((d) => ({ nr: d.nr, tittel: d.tittel }))} />
+      <Flashcards begreper={ordliste} personer={personliste} deler={deler.map((d) => ({ nr: d.nr, tittel: d.tittel }))} />
     </div>
   );
 }
