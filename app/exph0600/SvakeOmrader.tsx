@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { abonnerFeil, lesFeilRaw, parseFeil } from "./feilbank";
 import { abonner, lesRaw, nullstill, parse } from "./quizStats";
 
 // Kapitler med minst 2 besvarte spørsmål og under 70 % riktig.
 export default function SvakeOmrader({ titler }: { titler: Record<string, string> }) {
   const raw = useSyncExternalStore(abonner, lesRaw, () => null);
+  const antallFeil = Object.keys(parseFeil(useSyncExternalStore(abonnerFeil, lesFeilRaw, () => null))).length;
   const stats = parse(raw);
   const besvart = Object.values(stats).reduce((n, s) => n + s.totalt, 0);
   if (besvart === 0) return null;
@@ -43,6 +45,11 @@ export default function SvakeOmrader({ titler }: { titler: Record<string, string
             </li>
           ))}
         </ul>
+      )}
+      {antallFeil > 0 && (
+        <Link href="/exph0600/quiz" className="inline-block text-sm text-zinc-600 underline dark:text-zinc-400">
+          Øv på dine {antallFeil} lagrede feil som quiz eller flashcards
+        </Link>
       )}
     </section>
   );

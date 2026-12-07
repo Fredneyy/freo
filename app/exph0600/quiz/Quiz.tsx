@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import type { QuizSporsmal } from "@/content/exph0600/quiz";
+import { abonnerFeil, fjernFeil, lesFeilRaw, oppdaterFeil, parseFeil, RIKTIG_PA_RAD, tomFeil } from "../feilbank";
 import { registrer } from "../quizStats";
+import Feilkort from "./Feilkort";
 
 export type Sporsmal = QuizSporsmal & { del: number; kapittelTittel: string };
 
@@ -35,6 +37,9 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
   const [antall, setAntall] = useState(10);
   const [type, setType] = useState<"alle" | "begreper" | "hvem">("alle");
   const [runde, setRunde] = useState<Runde | null>(null);
+  const [kort, setKort] = useState<Sporsmal[] | null>(null);
+  const feilbank = parseFeil(useSyncExternalStore(abonnerFeil, lesFeilRaw, () => null));
+  const lagredeFeil = sporsmal.filter((q) => q.id in feilbank);
 
   // «Hvem mente …?»-spørsmålene har id som starter med «hvem-» (se personer.ts).
   const avType = sporsmal.filter((q) => type === "alle" || q.id.startsWith("hvem-") === (type === "hvem"));
@@ -45,9 +50,9 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
     return [...m];
   }, [avType, del]);
 
-  function start(fra: Sporsmal[]) {
+  function start(fra: Sporsmal[], n = antall) {
     const items = stokk(fra)
-      .slice(0, antall)
+      .slice(0, n)
       .map((q) => {
         const rekkefolge = stokk(q.alternativer.map((_, i) => i));
         return { q, alternativer: rekkefolge.map((i) => q.alternativer[i]), riktig: rekkefolge.indexOf(0) };
@@ -55,9 +60,57 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
     setRunde({ items, svar: items.map(() => null), i: 0 });
   }
 
+  if (kort) return <Feilkort sporsmal={kort} avslutt={() => setKort(null)} />;
+
+  const feilKnapper = (xs: Sporsmal[]) => (
+    <>
+      <button onClick={() => start(xs, xs.length)} className="rounded-lg bg-zinc-900 px-4 py-2 font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300">
+        Quiz på {xs.length === 1 ? "feilen" : `de ${xs.length} feilene`}
+      </button>
+      <button onClick={() => setKort(stokk(xs))} className="rounded-lg border border-zinc-300 px-4 py-2 hover:border-zinc-500 dark:border-zinc-700">
+        Øv som flashcards
+      </button>
+    </>
+  );
+
   if (!runde) {
     return (
       <div className="space-y-6">
+        {lagredeFeil.length > 0 && (
+          <section className="space-y-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="font-semibold">Dine lagrede feil</h2>
+              <button onClick={tomFeil} className="text-sm text-zinc-500 hover:underline">
+                Tøm
+              </button>
+            </div>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              Alt du har bommet på i quizen: {lagredeFeil.length} spørsmål fra{" "}
+              {new Set(lagredeFeil.map((q) => q.kapittel)).size} kapitler. Et spørsmål forsvinner etter {RIKTIG_PA_RAD} riktige
+              på rad (i quizen eller «Kan den» på kortet).
+            </p>
+            <div className="flex flex-wrap gap-3">{feilKnapper(lagredeFeil)}</div>
+            <details>
+              <summary className="cursor-pointer text-sm text-zinc-500 hover:underline">Se og rediger spørsmålene</summary>
+              <ul className="mt-3 divide-y divide-zinc-200 text-sm dark:divide-zinc-800">
+                {lagredeFeil.map((q) => (
+                  <li key={q.id} className="flex items-start justify-between gap-3 py-2">
+                    <div>
+                      <p>{q.sporsmal}</p>
+                      <p className="mt-0.5 text-zinc-500">
+                        {q.kapittelTittel} · {feilbank[q.id]}/{RIKTIG_PA_RAD} riktige på rad
+                      </p>
+                    </div>
+                    <button onClick={() => fjernFeil(q.id)} className="shrink-0 text-zinc-500 hover:underline">
+                      Fjern
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </section>
+        )}
+
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Type</legend>
           <div className="flex flex-wrap gap-2">
@@ -143,6 +196,8 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
         {feil.length > 0 && (
           <div className="space-y-3">
             <h2 className="font-semibold">Disse bør du lese mer på</h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">Lagret i «Dine lagrede feil» på quizsiden, så du kan øve på dem senere.</p>
+            <div className="flex flex-wrap gap-3">{feilKnapper(feil.map((it) => it.q))}</div>
             <ul className="space-y-3">
               {feil.map(({ q }) => (
                 <li key={q.id} className="rounded-xl border border-zinc-200 p-4 text-sm dark:border-zinc-800">
@@ -156,9 +211,9 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
             </ul>
           </div>
         )}
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <button
-            onClick={() => start(runde.items.map((it) => it.q))}
+            onClick={() => start(runde.items.map((it) => it.q), runde.items.length)}
             className="rounded-lg border border-zinc-300 px-4 py-2 hover:border-zinc-500 dark:border-zinc-700"
           >
             Samme spørsmål igjen
@@ -181,6 +236,7 @@ export default function Quiz({ sporsmal, deler }: { sporsmal: Sporsmal[]; deler:
   function svar(i: number) {
     if (besvart || !runde) return;
     registrer(it.q.kapittel, i === it.riktig);
+    oppdaterFeil(it.q.id, i === it.riktig);
     setRunde({ ...runde, svar: runde.svar.map((s, j) => (j === runde.i ? i : s)) });
   }
 
