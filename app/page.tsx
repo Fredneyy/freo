@@ -7,6 +7,12 @@ const emner = [
     navn: "Examen philosophicum for ingeniørfag",
     info: "Eksamen 9. desember 2026",
   },
+  {
+    href: "/idatt2101",
+    kode: "IDATT2101",
+    navn: "Algoritmer og datastrukturer",
+    info: "Eksamen 12. desember 2026",
+  },
 ];
 
 export default function Home() {
