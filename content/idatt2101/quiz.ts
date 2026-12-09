@@ -196,7 +196,6 @@ for (int i = 0; i < n; i++)
     kapittel: "rekursjon",
     type: "kjoretid",
     sporsmal: "Bruk mestermetoden: T(n) = 3T(n/2) + cn",
-    mono: true,
     alternativer: ["Θ(n^(log₂ 3))", "Θ(n log n)", "Θ(n)", "Θ(n³)"],
     forklaring:
       "a = 3, b = 2, k = 1. bᵏ = 2 < a = 3, så rekursjonen dominerer: Θ(n^(log₂ 3)) ≈ Θ(n^1,58). Θ(n log n) krever bᵏ = a, slik som i flettesortering, der a = 2.",
@@ -206,7 +205,6 @@ for (int i = 0; i < n; i++)
     kapittel: "rekursjon",
     type: "kjoretid",
     sporsmal: "Bruk mestermetoden: T(n) = 4T(n/2) + cn²",
-    mono: true,
     alternativer: ["Θ(n² log n)", "Θ(n²)", "Θ(n⁴)", "Θ(n log n)"],
     forklaring:
       "a = 4, b = 2, k = 2. bᵏ = 4 = a, så det blir tilfelle 2: Θ(nᵏ log n) = Θ(n² log n). Er bᵏ lik a, legges log n til. Leddet blir ikke stående alene.",
@@ -216,7 +214,6 @@ for (int i = 0; i < n; i++)
     kapittel: "rekursjon",
     type: "kjoretid",
     sporsmal: "Bruk mestermetoden: T(n) = 2T(n/2) + cn²",
-    mono: true,
     alternativer: ["Θ(n²)", "Θ(n² log n)", "Θ(n log n)", "Θ(n)"],
     forklaring:
       "a = 2, b = 2, k = 2. bᵏ = 4 > a = 2, så arbeidet i løkkene dominerer: Θ(nᵏ) = Θ(n²). Rekursjonen bidrar mindre og mindre for hvert nivå.",
@@ -226,7 +223,6 @@ for (int i = 0; i < n; i++)
     kapittel: "rekursjon",
     type: "kjoretid",
     sporsmal: "Bruk mestermetoden: T(n) = 8T(n/2) + cn²",
-    mono: true,
     alternativer: ["Θ(n³)", "Θ(n²)", "Θ(n² log n)", "Θ(n⁸)"],
     forklaring:
       "a = 8, b = 2, k = 2. bᵏ = 4 < 8, så svaret er Θ(n^(log₂ 8)) = Θ(n³). Θ(n⁸) får du hvis du bruker a som eksponent i stedet for log_b a.",
@@ -427,7 +423,7 @@ for (int i = 0; i < n; i++)
     id: "qs-splitt-pos",
     kapittel: "quicksort",
     type: "tracing",
-    sporsmal: "Samme tabell og samme første kall på splitt(t, 0, 8). Hvilken indeks returnerer splitt?",
+    sporsmal: "Første kall på splitt(t, 0, 8), med forelesningens kode. Hvilken indeks returnerer splitt?",
     tabell: [6, 3, 9, 1, 7, 2, 8, 5, 4],
     alternativer: ["5", "4", "7", "6"],
     forklaring:
@@ -689,7 +685,7 @@ for (int i = 0; i < n; i++)
     id: "bst-postorden",
     kapittel: "traer",
     type: "tracing",
-    sporsmal: "Samme tre (tallene satt inn fra venstre). Hva gir postorden-traversering?",
+    sporsmal: "Tallene settes inn i et tomt binært søketre, i rekkefølge fra venstre. Hva gir postorden-traversering?",
     tabell: [8, 3, 10, 1, 6, 14, 4, 7, 13],
     mono: true,
     alternativer: ["1 4 7 6 3 13 14 10 8", "8 3 1 6 4 7 10 14 13", "1 3 4 6 7 8 10 13 14", "13 14 10 7 4 6 1 3 8"],
@@ -700,7 +696,7 @@ for (int i = 0; i < n; i++)
     id: "bst-hoyde",
     kapittel: "traer",
     type: "tracing",
-    sporsmal: "Samme tre (tallene satt inn fra venstre). Hva er treets høyde, målt i lenker?",
+    sporsmal: "Tallene settes inn i et tomt binært søketre, i rekkefølge fra venstre. Hva er treets høyde, målt i lenker?",
     tabell: [8, 3, 10, 1, 6, 14, 4, 7, 13],
     alternativer: ["3", "4", "2", "8"],
     forklaring:
@@ -710,7 +706,7 @@ for (int i = 0; i < n; i++)
     id: "bst-slett",
     kapittel: "traer",
     type: "tracing",
-    sporsmal: "Samme tre. Slett 3 slik forelesningen gjør det (to barn: erstatt med minste i høyre subtre). Hva gir preorden etterpå?",
+    sporsmal: "Tallene settes inn i et tomt binært søketre, fra venstre. Slett 3 slik forelesningen gjør det (to barn: erstatt med minste i høyre subtre). Hva gir preorden etterpå?",
     tabell: [8, 3, 10, 1, 6, 14, 4, 7, 13],
     mono: true,
     alternativer: ["8 4 1 6 7 10 14 13", "8 1 6 4 7 10 14 13", "8 6 4 1 7 10 14 13", "8 7 1 6 4 10 14 13"],
@@ -1138,7 +1134,7 @@ for (int i = 0; i < n; i++)
     id: "dij-fjerde",
     kapittel: "korteste-vei",
     type: "tracing",
-    sporsmal: "Samme graf, Dijkstra fra a. Hvilken node tas ut av køen som nummer 4?",
+    sporsmal: "Dijkstra fra a i den rettede grafen. Hvilken node tas ut av køen som nummer 4?",
     graf: "dij",
     alternativer: ["d", "e", "b", "f"],
     forklaring:
@@ -1148,7 +1144,7 @@ for (int i = 0; i < n; i++)
     id: "dij-f",
     kapittel: "korteste-vei",
     type: "tracing",
-    sporsmal: "Samme graf. Hva er korteste avstand fra a til f, og hvordan går veien?",
+    sporsmal: "Hva er korteste avstand fra a til f, og hvordan går veien?",
     graf: "dij",
     mono: true,
     alternativer: ["11 via a–c–b–d–e–f", "12 via a–b–d–e–f", "14 via a–c–b–d–f", "12 via a–c–e–f"],

@@ -1,6 +1,6 @@
 import { grafer, type Graf, type QuizSporsmal } from "@/content/idatt2101/quiz";
 
-const R = 15; // noderadius
+const R = 17; // noderadius
 
 // Tegner en graf som SVG. Kanter begge veier (D ⇄ E) bøyes ut hver sin vei, så begge pilene synes.
 function Grafbilde({ g }: { g: Graf }) {
@@ -21,7 +21,7 @@ function Grafbilde({ g }: { g: Graf }) {
         const [px, py] = [ex - cx, ey - cy];
         const pl = Math.hypot(px, py);
         const [vx, vy] = [px / pl, py / pl];
-        const spiss = `${ex},${ey} ${ex - vx * 9 - vy * 4.5},${ey - vy * 9 + vx * 4.5} ${ex - vx * 9 + vy * 4.5},${ey - vy * 9 - vx * 4.5}`;
+        const spiss = `${ex},${ey} ${ex - vx * 10 - vy * 5},${ey - vy * 10 + vx * 5} ${ex - vx * 10 + vy * 5},${ey - vy * 10 - vx * 5}`;
         const [lx, ly] = [(x1 + x2) / 2 + nx * 1.1, (y1 + y2) / 2 + ny * 1.1];
         return (
           <g key={`${a}${b}`} className="stroke-zinc-500 dark:stroke-zinc-400">
@@ -33,7 +33,7 @@ function Grafbilde({ g }: { g: Graf }) {
                 y={ly}
                 dy="0.35em"
                 textAnchor="middle"
-                fontSize={13}
+                fontSize={16}
                 strokeWidth={5}
                 paintOrder="stroke"
                 className="fill-zinc-900 stroke-white font-medium dark:fill-zinc-100 dark:stroke-zinc-950"
@@ -47,7 +47,7 @@ function Grafbilde({ g }: { g: Graf }) {
       {Object.entries(g.pos).map(([n, [x, y]]) => (
         <g key={n}>
           <circle cx={x} cy={y} r={R} strokeWidth={1.5} className="fill-white stroke-zinc-900 dark:fill-zinc-900 dark:stroke-zinc-100" />
-          <text x={x} y={y} dy="0.35em" textAnchor="middle" fontSize={14} className="fill-zinc-900 font-semibold dark:fill-zinc-100">
+          <text x={x} y={y} dy="0.35em" textAnchor="middle" fontSize={16} className="fill-zinc-900 font-semibold dark:fill-zinc-100">
             {n}
           </text>
         </g>
