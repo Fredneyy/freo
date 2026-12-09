@@ -1,0 +1,201 @@
+# Innhold
+
+- [Innledning](#innledning) — 1
+- [1 Kompleksitetsanalyse](#1-kompleksitetsanalyse) — 7
+  - [1.1 Innledning](#11-innledning) — 8
+  - [1.2 Hva vi beregner](#12-hva-vi-beregner) — 8
+    - [1.2.1 Enkle operasjoner](#121-enkle-operasjoner) — 8
+    - [1.2.2 Kompleksitet](#122-kompleksitet) — 9
+  - [1.3 Asymptotisk notasjon](#13-asymptotisk-notasjon) — 11
+    - [1.3.1 $O$ – en øvre grense for kjøretid](#131-o--en-øvre-grense-for-kjøretid) — 11
+    - [1.3.2 $\Omega$ – en nedre grense for kjøretid](#132-omega--en-nedre-grense-for-kjøretid) — 12
+    - [1.3.3 $\Theta$ – en øvre og nedre grense](#133-theta--en-øvre-og-nedre-grense) — 13
+  - [1.4 Praktisk analyse](#14-praktisk-analyse) — 14
+    - [1.4.1 Enkle tilfeller](#141-enkle-tilfeller) — 14
+    - [1.4.2 Kode inni løkker](#142-kode-inni-løkker) — 15
+    - [1.4.3 Noen «feller» og spesialtilfeller](#143-noen-feller-og-spesialtilfeller) — 16
+    - [1.4.4 If-setninger og andre betingelser](#144-if-setninger-og-andre-betingelser) — 16
+- [2 Rekursjon](#2-rekursjon) — 21
+  - [2.1 Hva er rekursjon?](#21-hva-er-rekursjon) — 22
+    - [2.1.1 Eksempel: Fakultetsberegning](#211-eksempel-fakultetsberegning) — 22
+    - [2.1.2 Eksempel: Å snu rekkefølgen av elementene i en tabell](#212-eksempel-å-snu-rekkefølgen-av-elementene-i-en-tabell) — 24
+    - [2.1.3 Rekursjon og iterasjon](#213-rekursjon-og-iterasjon) — 26
+    - [2.1.4 Induksjon, rekursjon og rekursive definisjoner](#214-induksjon-rekursjon-og-rekursive-definisjoner) — 27
+    - [2.1.5 Analyse av lineær rekursjon](#215-analyse-av-lineær-rekursjon) — 27
+  - [2.2 Splitt og hersk!](#22-splitt-og-hersk) — 29
+    - [2.2.1 Et rekursivt kall med halv størrelse](#221-et-rekursivt-kall-med-halv-størrelse) — 29
+    - [2.2.2 To rekursive kall med halv størrelse](#222-to-rekursive-kall-med-halv-størrelse) — 31
+    - [2.2.3 To rekursive kall med størrelse (cirka) $n - 1$](#223-to-rekursive-kall-med-størrelse-cirka-n---1) — 33
+    - [2.2.4 Mer enn to rekursive kall i hvert nivå](#224-mer-enn-to-rekursive-kall-i-hvert-nivå) — 36
+  - [2.3 En generell metode for å finne tidskompleksiteten](#23-en-generell-metode-for-å-finne-tidskompleksiteten) — 39
+  - [2.4 Prøve og feile-algoritmer](#24-prøve-og-feile-algoritmer) — 42
+    - [2.4.1 Eksempel: Åtte dronninger på et sjakkbrett](#241-eksempel-åtte-dronninger-på-et-sjakkbrett) — 42
+- [3 Sortering](#3-sortering) — 47
+  - [3.1 Sorteringsproblemet](#31-sorteringsproblemet) — 48
+  - [3.2 Standardmetode for å bytte om tall](#32-standardmetode-for-å-bytte-om-tall) — 49
+  - [3.3 Innsettingssortering](#33-innsettingssortering) — 49
+    - [3.3.1 Analyse](#331-analyse) — 50
+    - [3.3.2 Anvendelser](#332-anvendelser) — 50
+  - [3.4 Boblesortering](#34-boblesortering) — 51
+    - [3.4.1 Analyse](#341-analyse) — 51
+  - [3.5 Velgesortering](#35-velgesortering) — 52
+  - [3.6 Om kvadratiske sorteringsalgoritmer](#36-om-kvadratiske-sorteringsalgoritmer) — 53
+  - [3.7 Shellsort](#37-shellsort) — 54
+    - [3.7.1 Analyse](#371-analyse) — 55
+  - [3.8 Flettesortering](#38-flettesortering) — 55
+    - [3.8.1 Metoden flett](#381-metoden-flett) — 56
+    - [3.8.2 Metoden flettesort](#382-metoden-flettesort) — 57
+  - [3.9 Quicksort](#39-quicksort) — 58
+    - [3.9.1 Metoden quicksort](#391-metoden-quicksort) — 59
+    - [3.9.2 Metoden mediansort – enkel forbedring av quicksort](#392-metoden-mediansort--enkel-forbedring-av-quicksort) — 60
+    - [3.9.3 Metoden splitt](#393-metoden-splitt) — 62
+    - [3.9.4 Mer om kjøretiden for quicksort](#394-mer-om-kjøretiden-for-quicksort) — 64
+    - [3.9.5 Feller når en implementerer quicksort](#395-feller-når-en-implementerer-quicksort) — 66
+  - [3.10 Nedre grenser for kompleksitet, og lineær sortering](#310-nedre-grenser-for-kompleksitet-og-lineær-sortering) — 67
+    - [3.10.1 En nedre grense for verste tidsbruk ved sortering](#3101-en-nedre-grense-for-verste-tidsbruk-ved-sortering) — 67
+    - [3.10.2 Sortering i lineær tid](#3102-sortering-i-lineær-tid) — 68
+  - [3.11 Tellesortering](#311-tellesortering) — 68
+    - [3.11.1 Analyse](#3111-analyse) — 69
+    - [3.11.2 Tellesortering av heltall](#3112-tellesortering-av-heltall) — 70
+    - [3.11.3 Intern tellesortering](#3113-intern-tellesortering) — 70
+  - [3.12 Radikssortering](#312-radikssortering) — 72
+- [4 Datatypen liste](#4-datatypen-liste) — 77
+  - [4.1 Liste som abstrakt datatype](#41-liste-som-abstrakt-datatype) — 78
+  - [4.2 Liste implementert ved hjelp av en tabell](#42-liste-implementert-ved-hjelp-av-en-tabell) — 79
+    - [4.2.1 Opprette lista, finne lengden av den og tømme den](#421-opprette-lista-finne-lengden-av-den-og-tømme-den) — 79
+    - [4.2.2 Sette inn elementer og fjerne elementer fra lista](#422-sette-inn-elementer-og-fjerne-elementer-fra-lista) — 80
+    - [4.2.3 Finne et bestemt element i lista og sortere den](#423-finne-et-bestemt-element-i-lista-og-sortere-den) — 81
+    - [4.2.4 Sekvensiell gjennomløping av lista](#424-sekvensiell-gjennomløping-av-lista) — 82
+  - [4.3 Lenket liste](#43-lenket-liste) — 83
+    - [4.3.1 Enkel liste](#431-enkel-liste) — 83
+    - [4.3.2 Dobbeltlenket liste](#432-dobbeltlenket-liste) — 88
+  - [4.4 Iteratorer](#44-iteratorer) — 92
+- [5 Kø og stakk](#5-kø-og-stakk) — 97
+  - [5.1 Kø](#51-kø) — 98
+    - [5.1.1 Implementasjon](#511-implementasjon) — 98
+  - [5.2 Stakk](#52-stakk) — 100
+    - [5.2.1 Implementasjon](#521-implementasjon) — 100
+  - [5.3 Eksempel: En enkel kalkulator](#53-eksempel-en-enkel-kalkulator) — 102
+- [6 Trær](#6-trær) — 111
+  - [6.1 Grafer og trær](#61-grafer-og-trær) — 112
+  - [6.2 Binærtrær](#62-binærtrær) — 115
+    - [6.2.1 Høyde og dybde](#621-høyde-og-dybde) — 117
+    - [6.2.2 Traversering](#622-traversering) — 119
+    - [6.2.3 Generelle trær representert som binærtrær](#623-generelle-trær-representert-som-binærtrær) — 121
+  - [6.3 Binære søketrær](#63-binære-søketrær) — 122
+    - [6.3.1 Innsetting](#631-innsetting) — 123
+    - [6.3.2 Søking](#632-søking) — 123
+    - [6.3.3 Sletting](#633-sletting) — 124
+  - [6.4 Tidskompleksitet for operasjoner på binærtrær](#64-tidskompleksitet-for-operasjoner-på-binærtrær) — 126
+    - [6.4.1 Dybde, høyde og traversering](#641-dybde-høyde-og-traversering) — 127
+    - [6.4.2 Innsetting, søking og sletting i binært søketre](#642-innsetting-søking-og-sletting-i-binært-søketre) — 127
+  - [6.5 B-trær](#65-b-trær) — 128
+    - [6.5.1 Operasjoner på B-trær](#651-operasjoner-på-b-trær) — 130
+    - [6.5.2 Kompleksitetsbetraktninger](#652-kompleksitetsbetraktninger) — 134
+- [7 Heapstrukturen og prioritetskøer](#7-heapstrukturen-og-prioritetskøer) — 139
+  - [7.1 Innledning](#71-innledning) — 140
+    - [7.1.1 Hva er en heap?](#711-hva-er-en-heap) — 140
+    - [7.1.2 Anvendelser](#712-anvendelser) — 141
+  - [7.2 Datastruktur og metoder](#72-datastruktur-og-metoder) — 141
+    - [7.2.1 Metoden `fiks_heap`](#721-metoden-fiks_heap) — 142
+    - [7.2.2 Metoden `lag_heap`](#722-metoden-lag_heap) — 144
+    - [7.2.3 Metoden `hent_maks`](#723-metoden-hent_maks) — 146
+    - [7.2.4 Metoder for å forandre prioritet](#724-metoder-for-å-forandre-prioritet) — 146
+    - [7.2.5 Metoden `sett_inn`](#725-metoden-sett_inn) — 147
+    - [7.2.6 Metoden `heapsort`](#726-metoden-heapsort) — 148
+    - [7.2.7 Noen merknader til implementasjonen](#727-noen-merknader-til-implementasjonen) — 149
+- [8 Hashtabeller](#8-hashtabeller) — 153
+  - [8.1 Hva er en hashtabell?](#81-hva-er-en-hashtabell) — 154
+    - [8.1.1 Noen anvendelser](#811-noen-anvendelser) — 154
+    - [8.1.2 Lastfaktor](#812-lastfaktor) — 155
+    - [8.1.3 Problemer med hashtabeller](#813-problemer-med-hashtabeller) — 155
+  - [8.2 Hashfunksjoner](#82-hashfunksjoner) — 156
+    - [8.2.1 Hashfunksjon basert på restdivisjon](#821-hashfunksjon-basert-på-restdivisjon) — 157
+    - [8.2.2 Hashfunksjon basert på multiplikasjon](#822-hashfunksjon-basert-på-multiplikasjon) — 157
+  - [8.3 Kollisjonshåndtering](#83-kollisjonshåndtering) — 160
+    - [8.3.1 Lenkede lister](#831-lenkede-lister) — 160
+    - [8.3.2 Åpen adressering](#832-åpen-adressering) — 160
+- [9 Grafteori](#9-grafteori) — 169
+  - [9.1 Innledning](#91-innledning) — 170
+    - [9.1.1 Hva en graf er](#911-hva-en-graf-er) — 170
+    - [9.1.2 Definisjoner](#912-definisjoner) — 170
+  - [9.2 Implementasjoner](#92-implementasjoner) — 171
+    - [9.2.1 Naboliste](#921-naboliste) — 171
+    - [9.2.2 Tabell](#922-tabell) — 172
+    - [9.2.3 Sammenlikning av naboliste og tabell](#923-sammenlikning-av-naboliste-og-tabell) — 175
+  - [9.3 Bredde først-søk (BFS)](#93-bredde-først-søk-bfs) — 176
+    - [9.3.1 Eksempel](#931-eksempel) — 179
+    - [9.3.2 Analyse](#932-analyse) — 179
+  - [9.4 Dybde først-søk (DFS)](#94-dybde-først-søk-dfs) — 180
+    - [9.4.1 Metoden `dfs`](#941-metoden-dfs) — 180
+    - [9.4.2 Metoden `dfs_init`](#942-metoden-dfs_init) — 182
+    - [9.4.3 Metoden `df_søk`](#943-metoden-df_søk) — 182
+    - [9.4.4 Eksempel](#944-eksempel) — 182
+    - [9.4.5 Analyse](#945-analyse) — 182
+  - [9.5 Topologisk sortering](#95-topologisk-sortering) — 183
+    - [9.5.1 Metoden `df_topo`](#951-metoden-df_topo) — 185
+    - [9.5.2 Metoden `topologisort`](#952-metoden-topologisort) — 185
+    - [9.5.3 Litt mer forklaring, og et par eksempler](#953-litt-mer-forklaring-og-et-par-eksempler) — 186
+    - [9.5.4 Analyse](#954-analyse) — 186
+  - [9.6 Sammenhengende og sterkt sammenhengende grafer](#96-sammenhengende-og-sterkt-sammenhengende-grafer) — 187
+    - [9.6.1 Analyse](#961-analyse) — 189
+  - [9.7 Vektede grafer](#97-vektede-grafer) — 189
+    - [9.7.1 Datastruktur for vektet graf implementert som naboliste](#971-datastruktur-for-vektet-graf-implementert-som-naboliste) — 191
+  - [9.8 Korteste vei-problemet](#98-korteste-vei-problemet) — 191
+    - [9.8.1 Innledning](#981-innledning) — 191
+    - [9.8.2 Felles metoder](#982-felles-metoder) — 194
+    - [9.8.3 Dijkstras algoritme](#983-dijkstras-algoritme) — 194
+    - [9.8.4 Bellman Ford-algoritmen](#984-bellman-ford-algoritmen) — 197
+  - [9.9 Minimale spenntrær](#99-minimale-spenntrær) — 199
+    - [9.9.1 Kruskals algoritme](#991-kruskals-algoritme) — 200
+    - [9.9.2 Prims algoritme](#992-prims-algoritme) — 204
+  - [9.10 Maksimal flyt](#910-maksimal-flyt) — 207
+    - [9.10.1 Flytnettverk](#9101-flytnettverk) — 207
+    - [9.10.2 Ford Fulkerson-metoden for maksimal flyt](#9102-ford-fulkerson-metoden-for-maksimal-flyt) — 209
+    - [9.10.3 Edmonds Karp-algoritmen](#9103-edmonds-karp-algoritmen) — 211
+- [10 Noen avanserte programmeringsteknikker](#10-noen-avanserte-programmeringsteknikker) — 215
+  - [10.1 Ulike optimaliseringsmetoder](#101-ulike-optimaliseringsmetoder) — 216
+    - [10.1.1 Rå kraft-algoritmer](#1011-rå-kraft-algoritmer) — 216
+    - [10.1.2 Splitt og hersk-algoritmer](#1012-splitt-og-hersk-algoritmer) — 217
+    - [10.1.3 Probabilistiske algoritmer](#1013-probabilistiske-algoritmer) — 217
+  - [10.2 Dynamisk programmering](#102-dynamisk-programmering) — 219
+    - [10.2.1 To eksempler på dynamisk programmering](#1021-to-eksempler-på-dynamisk-programmering) — 219
+    - [10.2.2 Å kombinere rekursjon med dynamisk programmering](#1022-å-kombinere-rekursjon-med-dynamisk-programmering) — 223
+  - [10.3 Grådige algoritmer](#103-grådige-algoritmer) — 225
+    - [10.3.1 Huffman-koding](#1031-huffman-koding) — 225
+  - [10.4 Evolusjonære algoritmer](#104-evolusjonære-algoritmer) — 229
+    - [10.4.1 Gener, formering, mutasjon og utvelging](#1041-gener-formering-mutasjon-og-utvelging) — 229
+    - [10.4.2 Genetisk algoritme og genetisk programmering](#1042-genetisk-algoritme-og-genetisk-programmering) — 231
+- [11 Bruk av ferdige klassebibliotek](#11-bruk-av-ferdige-klassebibliotek) — 235
+  - [11.1 Datastrukturene konteiner og iterator](#111-datastrukturene-konteiner-og-iterator) — 236
+    - [11.1.1 Iteratorer](#1111-iteratorer) — 236
+    - [11.1.2 Konteinere](#1112-konteinere) — 237
+  - [11.2 Standard Template Library](#112-standard-template-library) — 238
+    - [11.2.1 Konteinere](#1121-konteinere) — 239
+    - [11.2.2 Iteratorer](#1122-iteratorer) — 245
+    - [11.2.3 Algoritmer](#1123-algoritmer) — 246
+  - [11.3 Java Collections Framework](#113-java-collections-framework) — 254
+    - [11.3.1 Konteinere](#1131-konteinere) — 254
+    - [11.3.2 Iteratorer](#1132-iteratorer) — 258
+    - [11.3.3 Algoritmer](#1133-algoritmer) — 259
+  - [11.4 Eksempel: Frekvens av ord i en tekst](#114-eksempel-frekvens-av-ord-i-en-tekst) — 264
+- [A Matematikk](#a-matematikk) — 271
+  - [A.1 Begreper](#a1-begreper) — 272
+  - [A.2 Notasjon](#a2-notasjon) — 272
+  - [A.3 Formelsamling](#a3-formelsamling) — 272
+    - [A.3.1 Logaritmer](#a31-logaritmer) — 272
+    - [A.3.2 Rekker](#a32-rekker) — 273
+    - [A.3.3 Geometriske rekker](#a33-geometriske-rekker) — 273
+    - [A.3.4 Den harmoniske rekka](#a34-den-harmoniske-rekka) — 273
+    - [A.3.5 Stirlings approksimasjon for $n!$](#a35-stirlings-approksimasjon-for-n) — 273
+  - [A.4 Litt sannsynlighetsregning](#a4-litt-sannsynlighetsregning) — 274
+    - [A.4.1 Forventningsverdier](#a41-forventningsverdier) — 274
+  - [A.5 Approksimere summer med integraler](#a5-approksimere-summer-med-integraler) — 274
+  - [A.6 Det greske alfabetet](#a6-det-greske-alfabetet) — 275
+- [Litteratur](#litteratur) — 277
+- [Algoritmer](#algoritmer) — 279
+- [Register](#register) — 283
+
+```[cite: 1, 2, 3]
+
+```
