@@ -6,11 +6,11 @@ Emneside: https://www.ntnu.no/studier/emner/IDATT2101 (hentet 9.12.2026)
 
 - **Skriftlig skoleeksamen 12.12.2026 kl. 09:00**, 4 timer, Inspera, Sluppenvegen 14. Teller 60 %.
 - Mappe (7–9 programmeringsøvinger) teller 40 %. Den ble levert 20.11.2026. Begge deler må bestås.
-- Hjelpemiddel: **ett A4-ark med egne notater**. Studentenes cheatsheet ligger i `pensum/ISTT2101/AlgdatCheatsheet.pdf` (originalt fra blob.tihlde.org).
+- Hjelpemiddel: **ett A4-ark med egne notater**. Studentenes cheatsheet ligger i `pensum/IDATT2101/AlgdatCheatsheet.pdf` (originalt fra blob.tihlde.org).
 - Emneansvarlig og foreleser: Helge Hafting. Kodeeksempler i forelesningene er Java.
 - Eksamensformat 2024H og 2025H: **5 oppgaver à 20 %**, skriftlige svar (analyse, tracing, «gjør rede for»). Ikke flervalg.
 
-## Kilder (`pensum/ISTT2101/`)
+## Kilder (`pensum/IDATT2101/`)
 
 | Fil | Dato | Tema |
 |---|---|---|
