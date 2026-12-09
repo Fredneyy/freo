@@ -1,16 +1,18 @@
-import Link from "next/link";
+import Emner, { type Emne } from "./Emner";
 
-const emner = [
+const emner: Emne[] = [
   {
     href: "/exph0600",
     kode: "EXPH0600",
     navn: "Examen philosophicum for ingeniørfag",
+    eksamen: "2026-12-09T09:00:00+01:00",
     info: "Eksamen 9. desember 2026",
   },
   {
     href: "/idatt2101",
     kode: "IDATT2101",
     navn: "Algoritmer og datastrukturer",
+    eksamen: "2026-12-12T09:00:00+01:00",
     info: "Eksamen 12. desember 2026",
   },
 ];
@@ -25,20 +27,7 @@ export default function Home() {
         </p>
       </section>
 
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {emner.map((e) => (
-          <li key={e.kode}>
-            <Link
-              href={e.href}
-              className="block rounded-xl border border-zinc-200 p-5 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
-            >
-              <p className="font-mono text-sm text-zinc-500">{e.kode}</p>
-              <p className="mt-1 font-medium">{e.navn}</p>
-              <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">{e.info}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <Emner emner={emner} />
     </div>
   );
 }
