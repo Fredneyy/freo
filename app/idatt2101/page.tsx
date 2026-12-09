@@ -10,12 +10,11 @@ export const metadata: Metadata = { title: "IDATT2101 Algoritmer og datastruktur
 
 const CHEATSHEET = "https://blob.tihlde.org/public/AlgdatCheatsheet.pdf";
 
-const seksjoner: { href?: string; tittel: string; tekst: string }[] = [
+const seksjoner: { href: string; tittel: string; tekst: string }[] = [
   { href: "/idatt2101/tema", tittel: "Temaer", tekst: "Øvingsguide per tema: kjøretider, når algoritmen brukes, feller og hvordan det spørres på eksamen." },
   { href: "/idatt2101/guide", tittel: "Eksamensguide", tekst: "Oppgavemønsteret, tidsbruk, hva som bør stå på A4-arket, og leseplan for dagene som er igjen." },
   { href: "/idatt2101/quiz", tittel: "Quiz", tekst: "Begreper, kjøretidsanalyse, tracing og valg av algoritme, per tema." },
   { href: "/idatt2101/eksamensmodus", tittel: "Eksamensmodus", tekst: "Blandede spørsmål fra alle temaer, vektet etter hvor ofte temaet har vært på eksamen." },
-  { tittel: "Prøveeksamen", tekst: "Fem skriftlige oppgaver à 20 % på fire timer, med løsningsskisse." },
 ];
 
 export default function Idatt2101() {
@@ -30,28 +29,16 @@ export default function Idatt2101() {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2">
-        {seksjoner.map((s) =>
-          s.href ? (
-            <Link
-              key={s.tittel}
-              href={s.href}
-              className="block rounded-xl border border-zinc-200 p-5 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
-            >
-              <p className="font-medium">{s.tittel}</p>
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{s.tekst}</p>
-            </Link>
-          ) : (
-            <div
-              key={s.tittel}
-              className="rounded-xl border border-dashed border-zinc-200 p-5 text-zinc-400 dark:border-zinc-800 dark:text-zinc-600"
-            >
-              <p className="font-medium">
-                {s.tittel} <span className="text-xs font-normal">· kommer</span>
-              </p>
-              <p className="mt-1 text-sm">{s.tekst}</p>
-            </div>
-          ),
-        )}
+        {seksjoner.map((s) => (
+          <Link
+            key={s.tittel}
+            href={s.href}
+            className="block rounded-xl border border-zinc-200 p-5 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+          >
+            <p className="font-medium">{s.tittel}</p>
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{s.tekst}</p>
+          </Link>
+        ))}
       </section>
 
       <SvakeOmrader titler={titler} />

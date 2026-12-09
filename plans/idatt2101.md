@@ -80,5 +80,5 @@ Frekvens: **24** = 2024H, **25** = 2025H, **E** = eldre oppgave gjengitt i cheat
 1. Emneside og forside
 2. Temaguide (`temaer.ts` og temasider)
 3. Quiz, verifikasjonsscript og eksamensmodus
-4. (Om tid) Prøveeksamen 5 × 20 % med løsningsskisse, i eksamensformat
+4. ~~Prøveeksamen~~ droppet (brukeren, 9.12): guiden bruker det ekte 2025H-settet som prøveeksamen i stedet
 5. QA: verifikasjon, `sjekk-quiz`, tsc, lint, build, mobil og Chrome

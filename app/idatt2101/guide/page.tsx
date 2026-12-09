@@ -390,9 +390,9 @@ export default function Guide() {
       <section id="plan" className="scroll-mt-6 space-y-4">
         <h2 className={h2}>Plan for dagene som er igjen</h2>
         <p className={dempet}>
-          To hele dager. Torsdag går med til temaene som teller mest, fredag til en hel prøveeksamen og retting. Økt 1–3 er på
+          To hele dager. Torsdag går med til temaene som teller mest, fredag til 2025H-settet på fire timer og retting. Økt 1–3 er på
           2–3 timer hver. Ligger du etter, kutt temaene med lav vekt (tellesortering, lister, tekstsøk, bits) før du kutter
-          prøveeksamenen.
+          2025H-settet.
         </p>
         <div className="space-y-4">
           {plan.map((d) => (
