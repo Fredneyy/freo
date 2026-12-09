@@ -25,8 +25,10 @@ export type Tema = {
   /** 1–5: hvor ofte temaet har vært på eksamen. Styrer eksamensmodus. */
   vekt: number;
   forelesning: string;
-  /** Startside i Nettbiblioteket (nb-side, ikke trykt side). Fylles inn fra innholdsfortegnelse.md. */
-  nbSide?: number;
+  /** Trykt sidetall i boka, fra pensum/IDATT2101/Innholdsfortegnelse.md. Mangler når temaet ikke står i boka. */
+  side?: number;
+  /** Delkapittelet `side` peker på, for eksempel «3.9 Quicksort». */
+  kapittel?: string;
   kjerne: string;
   kjoretider?: Kjoretid[];
   /** Merknad under kjøretidstabellen. */
@@ -43,7 +45,9 @@ export type Tema = {
 };
 
 export const BOK_URL = "https://www.nb.no/items/4d6ed49616ca862072e2e5685b33128b";
-export const bokLenke = (t: Tema) => (t.nbSide ? `${BOK_URL}?page=${t.nbSide}` : BOK_URL);
+// Trykt side 1 er bilde 15 i Nettbibliotekets skanning (IIIF-manifestet: omslag og I–XII først), og ?page= teller fra 0.
+const NB_FORSKYVNING = 13;
+export const bokLenke = (t: Tema) => (t.side ? `${BOK_URL}?page=${t.side + NB_FORSKYVNING}` : BOK_URL);
 
 export const temaer: Tema[] = [
   // ───────────── 1 Analyse ─────────────
@@ -53,6 +57,8 @@ export const temaer: Tema[] = [
     tittel: "Kompleksitet og O-notasjon",
     vekt: 5,
     forelesning: "Kompleksitetsanalyse og tidsmålinger",
+    side: 7,
+    kapittel: "1 Kompleksitetsanalyse",
     kjerne:
       "Tidskompleksitet er omtrent hvor mange enkle operasjoner algoritmen utfører, som funksjon av datamengden n. Tilordning, sammenligning, aritmetikk og tabelloppslag regnes som like dyre. I asymptotisk analyse ser vi på hva som skjer når n går mot uendelig. Vi beholder bare det dominerende leddet og stryker konstante faktorer, så 8n² + 24n + 17 blir n². Konstantene får vi uansett fra en tidsmåling på den aktuelle maskinen. I praksis teller vi løkker og metodekall: hvor mange ganger kjører den innerste setningen? Tre notasjoner: 1) O er en øvre grense, «verre blir det ikke». 2) Ω er en nedre grense, «bedre blir det ikke». 3) Θ betyr at O og Ω har samme uttrykk.",
     kjoretider: [
@@ -102,6 +108,8 @@ export const temaer: Tema[] = [
     tittel: "Rekursjon og mestermetoden",
     vekt: 5,
     forelesning: "Rekursjon, metoder som kaller seg selv",
+    side: 21,
+    kapittel: "2 Rekursjon",
     kjerne:
       "En rekursiv metode kaller seg selv. Den må ha en basis som kan beregnes uten rekursjon, og et rekursjonstrinn der problemet blir enklere, altså nærmere basis. Tenkemåten er å anta at delproblemene allerede er løst, og bare bruke delløsningene. Rekursjon er ikke gratis: metodekall har overhead, og stakken er begrenset. Er en løkke like enkel, bruker vi løkke. Rekursjon lønner seg når metoden kaller seg selv mer enn én gang. Kjøretiden skrives som en rekurrens T(n). Mestermetoden gjelder for T(n) = aT(n/b) + cnᵏ. Her er a antall rekursive kall, b brøkdelen av data hvert kall får, og cnᵏ arbeidet i løkkene. Tre tilfeller: 1) bᵏ < a gir Θ(n^(log_b a)). 2) bᵏ = a gir Θ(nᵏ log n). 3) bᵏ > a gir Θ(nᵏ).",
     kjoretider: [
@@ -154,6 +162,8 @@ export const temaer: Tema[] = [
     tittel: "Enkle sorteringer, flettesortering og shellsort",
     vekt: 2,
     forelesning: "Sortering",
+    side: 49,
+    kapittel: "3.3–3.8 Innsettingssortering til flettesortering",
     kjerne:
       "Boblesortering, velgesortering og innsettingssortering er enkle, men kvadratiske. Sorteringsalgoritmer som bare bytter naboer er Θ(n²) i snitt. Hvert nabobytte retter nemlig bare én invertering, og en tilfeldig tabell har n(n−1)/4 inverteringer. Innsettingssortering setter ett og ett element på plass blant de sorterte, og er rask på små og nesten sorterte data. Derfor brukes den som hjelpealgoritme i quicksort og introsort. Flettesortering deler tabellen i to, sorterer halvdelene rekursivt og fletter dem sammen ved å plukke det minste fra hver halvdel. Den er alltid Θ(n log n), men trenger en ekstra tabell. Shellsort er innsettingssortering med avstand s mellom elementene som sammenlignes, og s krymper for hver runde.",
     kjoretider: [
@@ -208,6 +218,8 @@ export const temaer: Tema[] = [
     tittel: "Quicksort, dual pivot og introsort",
     vekt: 5,
     forelesning: "Sortering",
+    side: 58,
+    kapittel: "3.9 Quicksort",
     kjerne:
       "Quicksort velger et delingstall (pivot). Mindre verdier legges til venstre for det, større til høyre, og delingstallet står da på rett plass. De to sidene sorteres rekursivt. I forelesningens versjon velger median3sort medianen av første, midterste og siste element, og sorterer de tre. splitt bytter pivot inn på plass h−1, og lar iv og ih gå mot hverandre fra v og h−1. Elementer som står på feil side byttes, og til slutt byttes pivot inn på plass iv. Intervaller med tre eller færre elementer sorteres med median3sort alene. Snittet er Θ(n log n). Ved skjevdeling, der bare ett element havner på den ene siden, blir det O(n²). Dual pivot quicksort bruker to delingstall p1 ≤ p2 og deler i tre: mindre enn p1, mellom p1 og p2, og større enn p2. Er p1 = p2, trenger ikke midten sorteres. Den har vært i Java siden Java 7 (2009) og er 10–20 % raskere i praksis. Introsort bruker quicksort, men bytter til heapsort hvis rekursjonen blir dypere enn 2·log₂ n, og til innsettingssortering for små intervaller.",
     kjoretider: [
@@ -290,6 +302,8 @@ void quicksort(int[] t, int v, int h) {
     tittel: "Tellesortering, radix og nedre grense",
     vekt: 2,
     forelesning: "Sortering",
+    side: 67,
+    kapittel: "3.10–3.12 Nedre grenser, tellesortering og radiks",
     kjerne:
       "Alle sammenligningsbaserte sorteringer kan tegnes som et binært beslutningstre der hver sammenligning er en node. En tabell med n tall har n! mulige rekkefølger, og hver av dem er et endepunkt i treet. Et tre med høyde h har maks 2ʰ endepunkter, så 2ʰ ≥ n! gir h ≥ log₂(n!) ∈ Θ(n log n). Derfor kan ingen sammenligningsbasert sortering bli raskere enn Ω(n log n). Tellesortering sammenligner ikke. Den bruker tallene som indeks i en hjelpetabell: 1) tell hvor mange det er av hvert tall, 2) regn om til hvor mange som er ≤ hvert tall, 3) plasser hvert tall på rett plass bakfra. Den er stabil og Θ(n + k), men fungerer bare for heltall i et intervall 0..k. Radixsortering deler nøkkelen i «sifre» og sorterer stabilt på minst signifikante siffer først, deretter det nest minst signifikante, og så videre.",
     kjoretider: [
@@ -329,6 +343,8 @@ void quicksort(int[] t, int v, int h) {
     tittel: "Lister, kø og stakk",
     vekt: 1,
     forelesning: "Lister, kø og stakk",
+    side: 77,
+    kapittel: "4 Liste og 5 Kø og stakk",
     kjerne:
       "En liste har elementer i en rekkefølge. Den kan implementeres som tabell eller som lenket liste. I en usortert tabell legger vi til bakerst i O(1). Vi fjerner i O(1) ved å flytte det siste elementet inn i hullet. Å finne en gitt verdi er O(n), og i en sortert tabell O(log n) med binærsøk. En enkeltlenket liste har noder med neste-referanse og et hode. En dobbeltlenket liste har også forrige-referanse, og da kan vi fjerne en node vi har referanse til i O(1). Kø (FIFO) setter inn bakerst og tar ut fremst. Med enkeltlenket liste med hode og hale er begge operasjonene O(1). Med sirkulær tabell flytter start og slutt seg rundt med (indeks + 1) % lengde. Stakk (LIFO) setter inn og tar ut øverst. Begge er O(1) med lenket liste (bare hode) eller tabell (bakerst).",
     kjoretider: [
@@ -365,6 +381,8 @@ void quicksort(int[] t, int v, int h) {
     tittel: "Trær, binære søketrær og B-trær",
     vekt: 3,
     forelesning: "Trær",
+    side: 111,
+    kapittel: "6 Trær",
     kjerne:
       "Et tre har ei rot, og alle noder unntatt rota har én forelder. Noder uten barn er løvnoder, de andre er indre noder. Dybden til en node er antall lenker opp til rota (rota har dybde 0). Høyden er antall lenker ned til den fjerneste noden i subtrærne, og treets høyde er rotas høyde. Det finnes fire traverseringer: 1) Preorden: noden, venstre, høyre. 2) Inorden: venstre, noden, høyre. 3) Postorden: venstre, høyre, noden. 4) Nivåorden: med kø, generasjon for generasjon. I et binært søketre har venstre subtre mindre nøkler og høyre subtre større. Søk og innsetting går nedover fra rota. Sletting har tre tilfeller: 1) Ingen barn: fjern noden. 2) Ett barn: erstatt noden med barnet. 3) To barn: erstatt med neste i sorteringsrekkefølgen, altså minste node i høyre subtre. Kjøretiden er proporsjonal med høyden: log₂ n i et balansert tre, n hvis treet har blitt som en liste. B-trær har mange nøkler per node (n−1 til 2n−1, unntatt rota), og nodestørrelsen følger diskblokka. Treet er alltid balansert og har få nivåer.",
     kjoretider: [
@@ -403,6 +421,8 @@ void quicksort(int[] t, int v, int h) {
     tittel: "Heap, heapsort og prioritetskø",
     vekt: 5,
     forelesning: "Heap og prioritetskø",
+    side: 139,
+    kapittel: "7 Heapstrukturen og prioritetskøer",
     kjerne:
       "En heap er et komplett binærtre: alle nivåer er fulle, unntatt det nederste, som fylles fra venstre. I en maxheap er hver node ≥ barna, i en minheap ≤ barna. Den lagres i en tabell. Rota står på indeks 0, node k har barn på 2k+1 og 2k+2 og forelder på (k−1)/2. Høyden er alltid ⌊log₂ n⌋. Grunnoperasjonene: 1) fiks_heap(i) bytter noden med det største barnet til den står riktig. 2) lag_heap kjører fiks_heap på alle indre noder bakfra, fra n/2−1 til 0, og bruker Θ(n). 3) hent_maks tar ut rota, flytter den siste noden opp som rot og kjører fiks_heap. 4) sett_inn legger noden bakerst og flytter den opp mens den er større enn forelderen. Heapsort lager først en heap. Deretter kjører den hent_maks n ganger og legger hvert maksimum bakerst i tabellen, slik at sorteringen skjer in-place. En prioritetskø henter alltid elementet med høyest prioritet. Med heap tar uthenting, innsetting og prioritetsendring O(log n).",
     kjoretider: [
@@ -474,6 +494,8 @@ void lag_heap() {
     tittel: "Hashtabeller",
     vekt: 3,
     forelesning: "Hashtabeller",
+    side: 153,
+    kapittel: "8 Hashtabeller",
     kjerne:
       "En hashtabell gjør nøkler som ikke kan brukes som indeks (strenger, desimaltall, spredte heltall) om til en tabellindeks via en hashfunksjon. Da finner vi elementer i Θ(1). Lastfaktoren er α = n/m. Hashfunksjoner: 1) Restdivisjon: h(k) = k mod m. Den virker best når m er et primtall. Med m = 2ˣ eller 10ˣ avhenger svaret bare av de siste bitene eller sifrene. 2) Multiplikativ: h(k) = ⌊m(kA − ⌊kA⌋)⌋ med A ≈ (√5 − 1)/2. Den virker for alle m, og for m = 2ˣ kan den beregnes raskt med heltall og skift. Strenger gjøres om til tall ved å vekte tegnene ulikt, for eksempel hash = 7·hash + tegn. Kollisjoner kan håndteres på tre måter: 1) Lenkede lister, der hver plass er et listehode og α > 1 er mulig. 2) Åpen adressering, der vi prøver andre plasser i en fast probesekvens. 3) Avvisning. Åpen adressering har tre varianter: 1) Lineær probing (h + i) mod m. 2) Kvadratisk probing (h + k₁i + k₂i²) mod m. 3) Dobbel hashing (h₁ + i·h₂) mod m, som er best.",
     kjoretider: [
@@ -523,6 +545,8 @@ void lag_heap() {
     tittel: "BFS, DFS, topologisk sortering og SCC",
     vekt: 5,
     forelesning: "Grafteori: uvektede grafer",
+    side: 169,
+    kapittel: "9.1–9.6 Grafer, BFS, DFS, topologisk sortering og SCC",
     kjerne:
       "En graf har N noder og K kanter. Den kan være rettet eller urettet, og vektet eller uvektet. Det finnes to representasjoner. Nabotabellen Kant[N][N] bruker N² plass og sjekker om to noder er naboer i O(1). Nabolisten lagrer bare kantene som finnes, og gjør det lett å finne kantene ut fra en node. Bredde-først-søk (BFS) bruker kø. Den finner først naboene, så naboenes naboer, og gir korteste vei målt i antall kanter i en uvektet graf. Dybde-først-søk (DFS) følger én vei så langt som mulig og går tilbake når det står fast. Den er rekursiv. Topologisk sortering finner en rekkefølge der a kommer før b for hver kant a → b. Algoritmen kjører DFS, og hver gang en node er ferdig behandlet, lenkes den inn først i resultatlista. Det går bare når grafen er asyklisk. En sterkt sammenhengende komponent (SCC) er en maksimal del av en rettet graf der alle noder har vei til alle de andre. Komponentene finnes slik: 1) Kjør DFS til alle noder er funnet, og lag en liste der de sist ferdige står først. 2) Lag den omvendte grafen. 3) Kjør DFS på den omvendte grafen med lista som startrekkefølge. Hvert DFS-tre blir en SCC.",
     kjoretider: [
@@ -571,6 +595,8 @@ void lag_heap() {
     tittel: "Korteste vei: Dijkstra og Bellman-Ford",
     vekt: 4,
     forelesning: "Grafteori: vektede grafer",
+    side: 191,
+    kapittel: "9.8 Korteste vei",
     kjerne:
       "Dijkstras algoritme finner korteste vei fra én startnode til alle andre når alle kantvekter er positive. Startnoden har avstand 0, alle andre ∞. Nodene ligger i en prioritetskø. Algoritmen henter den nærmeste uferdige noden og sjekker kantene ut fra den. Blir veien til en nabo kortere via denne noden, oppdateres naboens avstand og forgjenger. En node som er tatt ut av køen, er ferdig og ses ikke på igjen. Skal du bare finne veien til ett mål, kan du stoppe når målet tas ut av køen, men ikke når det blir funnet første gang. Bellman-Ford tåler negative kanter, så lenge det ikke finnes negative rundturer. Den går gjennom alle K kantene N−1 ganger. Gir en runde til fortsatt forbedring, finnes det en negativ rundtur. Floyd-Warshall finner korteste vei mellom alle par med tre nøstede løkker, Θ(N³). I en uvektet graf gir BFS korteste vei.",
     kjoretider: [
@@ -618,6 +644,8 @@ void lag_heap() {
     tittel: "Minimale spenntrær: Kruskal og Prim",
     vekt: 5,
     forelesning: "Grafteori: vektede grafer (Prim-animasjon)",
+    side: 199,
+    kapittel: "9.9 Minimale spenntrær",
     kjerne:
       "Et spenntre er et tre, altså uten rundturer, som binder sammen alle nodene i en sammenhengende urettet graf. Et minimalt spenntre (MST) har minst mulig sum av kantvekter. Kruskals algoritme starter med hver node som sitt eget tre, og sorterer alle kanter etter vekt. Den bruker den billigste kanten som kobler sammen to ulike trær, og hopper over kanter som ville gitt en rundtur. Den holder orden på hvilket tre hver node tilhører. Prims algoritme ligner på Dijkstra: den starter i en vilkårlig node og lar treet vokse. Hver gang kobles den nærmeste noden utenfor treet på, via den billigste kanten fra treet. Prioriteten er kantvekten fra treet, ikke avstanden fra start. Begge er grådige algoritmer.",
     kjoretider: [
@@ -661,6 +689,8 @@ void lag_heap() {
     tittel: "Maks flyt: Ford-Fulkerson og Edmonds-Karp",
     vekt: 3,
     forelesning: "Grafteori: vektede grafer (Edmonds-Karp-animasjon)",
+    side: 207,
+    kapittel: "9.10 Maksimal flyt",
     kjerne:
       "I et flytnettverk er kantvektene kapasiteter. Vi vil sende mest mulig fra kilden K til sluket S. Flyten i en kant kan ikke overstige kapasiteten. Andre noder lagrer ingenting, så flyt inn er lik flyt ut. Den totale flyten er lik det som går ut av K, det som går inn i S, og det som går over ethvert snitt som skiller K fra S. En flytøkende vei er en vei fra K til S der det er ledig restkapasitet. Vi kan øke flyten langs veien med den minste restkapasiteten på veien. Restnettet viser restkapasitetene. Når det går flyt f fra a til b, minker restkapasiteten a → b med f, og restkapasiteten b → a øker med f. Slik kan flyt kanselleres, altså snus. Ford-Fulkerson finner hvilke som helst flytøkende veier til det ikke finnes flere, og kan bruke lang tid. Edmonds-Karp finner veiene med BFS i restnettet. Da brukes de korteste veiene (færrest kanter) først, og fella til Ford-Fulkerson unngås.",
     kjoretider: [["Edmonds-Karp", "O(NK²)", "O(NK²)", "O(NK²)"]],
@@ -736,6 +766,8 @@ void lag_heap() {
     tittel: "Rå kraft, dynamisk programmering og grådige algoritmer",
     vekt: 1,
     forelesning: "Avanserte programmeringsteknikker",
+    side: 215,
+    kapittel: "10 Avanserte programmeringsteknikker",
     kjerne:
       "Et optimaliseringsproblem har mange mulige løsninger, og vi vil ha den beste. 1) Rå kraft prøver alle muligheter, for eksempel alle 2ᴷ kantmengder eller alle n! rekkefølger. Det tar lang tid og er siste utvei. 2) Splitt og hersk deler problemet i mindre delproblemer som løses separat og settes sammen. 3) Dynamisk programmering (DP) brukes når de samme delproblemene dukker opp mange ganger (overlappende substruktur). Delløsningene lagres i en tabell og slås opp i stedet for å regnes ut på nytt. I ryggsekkproblemet er T[j][i] den beste verdien med kapasitet j og de i første varene. Er vare i for tung, er T[j][i] = T[j][i−1]. Ellers er T[j][i] = max(T[j][i−1], pᵢ + T[j−vᵢ][i−1]). Det gir Θ(V·n) i stedet for O(2ⁿ), men krever heltallige vekter. 4) Grådige algoritmer velger det som ser best ut nå, går aldri tilbake og tenker ikke fremover. De er raske, men vi må bevise at de gir riktig svar. Eksempler er Prim, Kruskal, Dijkstra og Huffman.",
     kjoretider: [
@@ -765,6 +797,8 @@ void lag_heap() {
     tittel: "Komprimering: Huffman, LZ og Burrows-Wheeler",
     vekt: 5,
     forelesning: "Teknikker (Huffman), Aritmetisk koding, Tekstsøk og datakompresjon",
+    side: 225,
+    kapittel: "10.3.1 Huffman-koding",
     kjerne:
       "Huffmankoding teller hvor ofte hvert tegn forekommer, og gir vanlige tegn korte koder og sjeldne tegn lange. Algoritmen lager en node per tegn og slår gjentatte ganger sammen de to med lavest frekvens under en ny rot med summen. Det er det grådige valget. Venstre gren gir 0 og høyre 1. Koden er prefiksfri, så den kan dekodes entydig. Aritmetisk koding koder hele meldingen som ett tall i [0, 1) og kan bruke mindre enn 1 bit per symbol. Run-length coding erstatter gjentakelser med et antall. Lempel-Ziv (LZ) leser fila, og når en lang nok sekvens er sett før, skriver den en bakoverreferanse: «gå X tilbake og kopier Y tegn». LZW bygger i stedet en ordliste underveis og skriver ordnumre. BZip2 bruker fem steg: 1) run-length, 2) Burrows-Wheeler, 3) move-to-front, 4) run-length igjen, 5) Huffman. Burrows-Wheeler-transformasjonen (BWT) sorterer alle rotasjoner av blokka og tar den siste kolonnen. Den komprimerer ikke selv, men gjør gjentatte sekvenser om til gjentatte tegn, og den kan reverseres. Move-to-front gjør gjentatte tegn om til nuller.",
     kjoretider: [

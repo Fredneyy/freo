@@ -64,10 +64,10 @@ export default function Idatt2101() {
         <h2 className="font-semibold">Bok og notatark</h2>
         <p className="text-zinc-700 dark:text-zinc-300">
           Pensumboka, Hafting og Ljosland: <em>Algoritmer og datastrukturer</em>, kan leses gratis i{" "}
-          <a href={BOK_URL} className="underline">
+          <a href={BOK_URL} target="_blank" rel="noopener noreferrer" className="underline">
             Nettbiblioteket hos Nasjonalbiblioteket
           </a>{" "}
-          fra norsk IP-adresse. Hvert tema har en «Les mer i boka»-lenke. Alt fagstoff på fagsidene er også pensum.
+          fra norsk IP-adresse. Temaene som står i boka, lenker til riktig side. Lenkene åpnes i ny fane. Alt fagstoff på fagsidene er også pensum.
         </p>
         <p className="text-zinc-700 dark:text-zinc-300">
           Studentene har laget et{" "}

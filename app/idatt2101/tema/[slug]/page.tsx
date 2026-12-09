@@ -38,10 +38,22 @@ export default async function TemaSide({ params }: PageProps<"/idatt2101/tema/[s
           Forelesning: {t.forelesning} · Eksamensvekt {t.vekt}/5
         </p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <a href={bokLenke(t)} className="inline-flex items-center gap-1 text-zinc-600 underline dark:text-zinc-400">
-            <BookOpen className="size-4" aria-hidden />
-            Les mer i boka{t.nbSide ? "" : " (sidetall kommer)"}
-          </a>
+          {t.side ? (
+            <a
+              href={bokLenke(t)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-zinc-600 underline dark:text-zinc-400"
+            >
+              <BookOpen className="size-4" aria-hidden />
+              Les mer i boka: {t.kapittel}, s. {t.side}
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-zinc-500">
+              <BookOpen className="size-4" aria-hidden />
+              Står ikke i boka, se forelesningen
+            </span>
+          )}
           <Link href={`/idatt2101/quiz?tema=${t.slug}`} className="text-zinc-600 underline dark:text-zinc-400">
             Quiz på dette temaet
           </Link>
