@@ -136,6 +136,7 @@ Kopier strukturen fra EXPH0600. Ikke lag delte komponenter før det finnes et tr
   - Prioriter etter vektingen på eksamen. I EXPH0600 kom etikkteoriene og del 6 først, fordi caset teller 2/3.
   - Komponenten velger varianten som passer dagene som er igjen, og merker den «anbefalt for deg». Brukeren kan bytte.
   - **Faste punkter knyttes til eksamensdatoen**, ikke til starten: prøveeksamen 2 dager før, og lett repetisjon dagen før.
+  - **Ingen relative tidsord i statisk tekst** («i dag», «i kveld», «i morgen», «dagene som er igjen»). Siden leses på andre dager enn den ble skrevet. Skriv ukedag + dato («Onsdag 9.12»), eller regn ut relativt i en klientkomponent som `Nedtelling.tsx`.
   - Si hva brukeren skal gjøre ved etterslep: slå sammen økter eller bytt til en kortere plan.
 - **Ankere** (`id=`) for seksjonene, siden øvingssidene lenker dit.
 - Skriv på siden at rådene er våre egne anbefalinger, ikke offisielle krav.

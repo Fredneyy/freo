@@ -159,7 +159,7 @@ const a4: [string, string][] = [
 
 const plan: { dag: string; okter: [string, ReactNode][] }[] = [
   {
-    dag: "I kveld (onsdag)",
+    dag: "Onsdag 9.12, kveld",
     okter: [
       [
         "Valgfritt, 1 time",
@@ -251,7 +251,7 @@ export default function Guide() {
             ["#svar", "Slik svarer du"],
             ["#tid", "Tidsbruk"],
             ["#a4", "A4-arket"],
-            ["#plan", "Plan for dagene som er igjen"],
+            ["#plan", "Plan for 9.–12. desember"],
           ].map(([href, t]) => (
             <a key={href} href={href} className="text-zinc-500 hover:underline">
               {t}
@@ -388,9 +388,9 @@ export default function Guide() {
       </section>
 
       <section id="plan" className="scroll-mt-6 space-y-4">
-        <h2 className={h2}>Plan for dagene som er igjen</h2>
+        <h2 className={h2}>Plan for 9.–12. desember</h2>
         <p className={dempet}>
-          To hele dager. Torsdag går med til temaene som teller mest, fredag til 2025H-settet på fire timer og retting. Økt 1–3 er på
+          Torsdag og fredag er hele lesedager. Torsdag går med til temaene som teller mest, fredag til 2025H-settet på fire timer og retting. Økt 1–3 er på
           2–3 timer hver. Ligger du etter, kutt temaene med lav vekt (tellesortering, lister, tekstsøk, bits) før du kutter
           2025H-settet.
         </p>
