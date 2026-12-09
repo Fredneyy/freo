@@ -54,7 +54,8 @@ export default function Idatt2101() {
           <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
             I 2024 og 2025 var oppgave 1 kjøretidsanalyse av fem programmer, og oppgave 4 én graf med SCC,
             topologisk sortering, spenntre og flyt eller korteste vei. Oppgave 5 var quicksort og/eller heapsort.
-            Oppgave 2 og 3 har variert mellom hashing, heap, ALT, komprimering og NP.
+            Oppgave 2 og 3 har variert mellom hashing, heap, ALT, komprimering og NP. De eldre settene fra TDAT2005
+            (2013–2019) har de samme oppgavetypene: kjøretid og en grafoppgave hvert år, og komprimering nesten hvert år.
           </p>
         </div>
       </section>

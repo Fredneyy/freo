@@ -1944,4 +1944,258 @@ for (int i = 0; i < n; i++)
     forklaring:
       "Alle NP-problemer kan reduseres til ethvert NPC-problem i polynomisk tid, så løsningen virker for alle. Haltingproblemet er uløselig uansett. Det er ikke et spørsmål om tid. NP-harde problemer utenfor NP, som halting, blir ikke automatisk lette.",
   },
+
+  // ───────────── Fra TDAT2005-eksamenene 2013–2019 ─────────────
+  {
+    id: "k-nm2",
+    kapittel: "kompleksitet",
+    type: "kjoretid",
+    sporsmal: "Hva er kjøretiden? (2013H 1a)",
+    kode: `for (int i = n; i > 0; --i)
+  for (int j = 0; j < m; ++j)
+    for (int k = j; k < m; ++k)
+      tab[i][k] += tab[k][j] * k;`,
+    alternativer: ["Θ(nm²)", "Θ(n²m)", "Θ(nm)", "Θ(nm log m)"],
+    forklaring:
+      "Den ytre løkka går n ganger. De to indre går over j og k fra j til m, altså m + (m−1) + … + 1 = m(m+1)/2 runder. Det er Θ(m²), selv om k starter på j. Totalt Θ(nm²).",
+  },
+  {
+    id: "k-m2n2",
+    kapittel: "kompleksitet",
+    type: "kjoretid",
+    sporsmal: "Hva er kjøretiden? (2019H 6a)",
+    kode: `for (int i = 0; i <= n - 1; ++i)
+  for (int j = 0; j < m * m; j++)
+    for (int k = 1; k < i; ++k)
+      tab[i][k] *= j;`,
+    alternativer: ["Θ(n²m²)", "Θ(nm²)", "Θ(n²m)", "Θ(nm)"],
+    forklaring:
+      "Den midterste løkka går m² ganger. Den innerste går til i, og i går til n, så den gir i snitt n/2 runder. Summen over i blir Θ(n²), og totalt Θ(n²m²). Θ(nm²) får du hvis du overser at k-løkka avhenger av i.",
+  },
+  {
+    id: "k-steg-n",
+    kapittel: "kompleksitet",
+    type: "kjoretid",
+    sporsmal: "Hva er riktig beskrivelse av kjøretiden? (2018H 6b)",
+    kode: `if (n > m) return;
+for (int i = 0; i <= n - 1; ++i)
+  for (int j = 0; j < m; j += n)
+    tab[i + j * n] = 5;`,
+    alternativer: ["Ω(1) og O(m)", "Θ(nm)", "Ω(1) og O(nm)", "Θ(m/n)"],
+    forklaring:
+      "Er n > m, returnerer metoden med en gang: Ω(1). Ellers går den indre løkka i steg på n opp til m, altså m/n runder. Den ytre går n ganger, så totalt n · m/n = m. O(nm) er en gyldig øvre grense, men ikke den tette.",
+  },
+  {
+    id: "k-min",
+    kapittel: "kompleksitet",
+    type: "kjoretid",
+    sporsmal: "Hva er riktig beskrivelse av kjøretiden? (2014H 1b)",
+    kode: `if (m < n) {
+  for (int i = 0; i < m; ++i) tab[i] = i;
+} else if (m > n) {
+  for (int i = 0; i < n; ++i) tab[i] = i;
+} else return;`,
+    alternativer: ["Ω(1) og O(min(m, n))", "Θ(m + n)", "Θ(max(m, n))", "Ω(1) og O(m + n)"],
+    forklaring:
+      "Bare én gren kjøres, og den løkker over den minste av m og n. Er m = n, returnerer metoden med en gang, så beste tilfelle er Ω(1). O(m + n) er sant, men ikke tett: løkka går aldri over den største parameteren.",
+  },
+  {
+    id: "rek-2013d",
+    kapittel: "rekursjon",
+    type: "kjoretid",
+    sporsmal: "Hva er kjøretiden? (2013H 1d, med z omdøpt til n)",
+    kode: `void d(int n, int[][] tab, int m) {
+  if (n == 0) return;
+  for (int i = 1; i < n; ++i)
+    for (int j = 1; j < n; ++j) tab[i + m][j + m]++;
+  d(n / 2, tab, m + 4);
+  d(n / 2, tab, m);
+  d(n / 2, tab, m - 4);
+  d(n / 2, tab, m - 8);
+}`,
+    alternativer: ["Θ(n² log n)", "Θ(n²)", "Θ(n⁴)", "Θ(n log n)"],
+    forklaring:
+      "T(n) = 4T(n/2) + cn². a = 4 kall, b = 2, og k = 2 fra den doble løkka. bᵏ = 2² = 4 = a, som gir tilfellet Θ(nᵏ log n) = Θ(n² log n). m endrer bare hvor i tabellen det skrives.",
+  },
+  {
+    id: "rek-2019d",
+    kapittel: "rekursjon",
+    type: "kjoretid",
+    sporsmal: "Hva er kjøretiden? (2019H 6d)",
+    kode: `void oppg_d(int n, int[] tab, int x) {
+  tab[x] += n;
+  if (n > 0) {
+    oppg_d(n / 2, tab, x / 3 + 1);
+    oppg_d(n / 2, tab, x / 3 - 1);
+    oppg_d(n / 2, tab, 2 * x / 3 + 1);
+    oppg_d(n / 2, tab, 2 * x / 3 - 1);
+  }
+}`,
+    alternativer: ["Θ(n²)", "Θ(log n)", "Θ(n log n)", "Θ(n)"],
+    forklaring:
+      "Fire kall på n/2 og konstant arbeid: a = 4, b = 2, k = 0. bᵏ = 1 < 4, så svaret er Θ(n^(log₂ 4)) = Θ(n²). x styrer bare hvor det skrives, ikke når rekursjonen stopper.",
+  },
+  {
+    id: "rek-2019c",
+    kapittel: "rekursjon",
+    type: "kjoretid",
+    sporsmal: "Hva er kjøretiden? (2019H 6c)",
+    kode: `void oppg_c(int n, int[][] tab, int x) {
+  for (int j = 0; j < n - 1; ++j)
+    for (int k = n; k > 0; --k) tab[j][k] += x;
+  if (n > 0) oppg_c(n / 2, tab, x / 3);
+}`,
+    alternativer: ["Θ(n²)", "Θ(n² log n)", "Θ(n log n)", "Θ(n³)"],
+    forklaring:
+      "T(n) = T(n/2) + cn². a = 1, b = 2, k = 2. bᵏ = 4 > 1, så arbeidet i det første kallet dominerer: Θ(n²). Summen n² + n²/4 + n²/16 + … er under 4n²/3.",
+  },
+  {
+    id: "qs-quickselect",
+    kapittel: "quicksort",
+    type: "kjoretid",
+    sporsmal:
+      "Quickselect (2015H 1g–i) bruker splitt fra quicksort, men kaller seg selv bare på den delen som inneholder posisjon k. Hva er kjøretiden i snitt?",
+    alternativer: ["O(n)", "O(n log n)", "O(log n)", "O(n²)"],
+    forklaring:
+      "splitt er O(n), og så følger ett rekursivt kall på omtrent halve tabellen: T(n) = T(n/2) + cn. a = 1, b = 2, k = 1, og 2¹ > 1 gir O(n). Quicksort kaller seg på begge halvdelene og får derfor n log n.",
+  },
+  {
+    id: "heap-k-lister",
+    kapittel: "heap",
+    type: "kjoretid",
+    sporsmal:
+      "Du har K sorterte lister og vil finne de N største tallene totalt (N ≥ K). Du legger det største tallet fra hver liste i en maxheap, henter ut maks N ganger og legger inn neste tall fra samme liste. Kjøretid? (2015H 1c–d)",
+    alternativer: ["O(K + N log K)", "O(N log N)", "O(KN log N)", "O(KN)"],
+    forklaring:
+      "lag_heap på K tall er O(K). Heapen har aldri mer enn K elementer, så hver av de N uthentingene og innsettingene koster O(log K). Totalt O(K + N log K). Det er mye bedre enn å legge alle K·N tallene i én heap.",
+  },
+  {
+    id: "heap-fib",
+    kapittel: "heap",
+    type: "begrep",
+    sporsmal: "Prioritetskø som heap eller Fibonacci-heap (2013H 4). Hva er fordelen med Fibonacci-heapen?",
+    alternativer: [
+      "Endre prioritet i O(1) amortisert",
+      "Hente ut minste i O(1)",
+      "Den er enklere å programmere",
+      "Den bruker mindre minne enn en tabell",
+    ],
+    forklaring:
+      "Kjøretidene er som for heap, bortsett fra at endring av prioritet er O(1) amortisert i stedet for O(log n). Det hjelper Dijkstra på grafer med mange kanter. Ulempen er at den er komplisert å programmere, og konstantene er høye.",
+  },
+  {
+    id: "heap-max-2018",
+    kapittel: "heap",
+    type: "tracing",
+    sporsmal: "Tallene settes inn ett og ett i en tom maxheap (2018H 4a). Hvordan ser tabellen ut til slutt?",
+    tabell: [2, 4, 1, 3, 7, 6],
+    mono: true,
+    alternativer: ["[7, 4, 6, 2, 3, 1]", "[7, 4, 6, 3, 2, 1]", "[7, 6, 4, 3, 2, 1]", "[7, 3, 6, 2, 4, 1]"],
+    forklaring:
+      "3 byttes med 2. 7 byttes med 3 og så med 4. 6 byttes med 1 og blir under 7. Det andre alternativet er lag_heap på hele tabellen, som gir en annen gyldig heap. Det tredje er sortert, og en heap er ikke sortert.",
+  },
+  {
+    id: "heap-min-2019",
+    kapittel: "heap",
+    type: "tracing",
+    sporsmal: "Tallene settes inn ett og ett i en tom minheap (2019H 4a). Hvordan ser tabellen ut til slutt?",
+    tabell: [2, 4, 1, 3, 7, 0, 9],
+    mono: true,
+    alternativer: ["[0, 3, 1, 4, 7, 2, 9]", "[0, 1, 2, 3, 4, 7, 9]", "[0, 3, 2, 4, 7, 1, 9]", "[1, 3, 0, 4, 7, 2, 9]"],
+    forklaring:
+      "1 byttes med 2 og blir rot. 3 byttes med 4. 0 legges på plass 5, byttes med 2 og så med 1. 9 blir stående. Det tredje alternativet glemmer det siste byttet, og det fjerde stopper 0 ett nivå for tidlig.",
+  },
+  {
+    id: "bst-post-2019",
+    kapittel: "traer",
+    type: "tracing",
+    sporsmal: "Tallene settes inn i et tomt binært søketre (2019H 4b). Hva blir postorden?",
+    tabell: [2, 4, 1, 3, 7, 0, 9],
+    mono: true,
+    alternativer: ["0 1 3 9 7 4 2", "2 1 0 4 3 7 9", "0 1 2 3 4 7 9", "0 1 3 7 9 4 2"],
+    forklaring:
+      "2 er rota. 1 og 0 havner til venstre, 4 til høyre med 3 og 7 som barn, og 9 under 7. Postorden besøker venstre, høyre og så noden. Det andre alternativet er preorden, og det tredje inorden (sortert).",
+  },
+  {
+    id: "hash-postnr",
+    kapittel: "hash",
+    type: "valg",
+    sporsmal:
+      "968 postnumre skal i en hashtabell med dobbel hashing (2019H 7). Hvilken tabellstørrelse er best blant primtallene 971, 1151 og 1583, og toerpotensene 1024 og 2048?",
+    alternativer: ["1151, eller 1024 med multiplikativ hash", "971, fordi den er nærmest 968", "1583, så tabellen aldri blir full", "2048, fordi toerpotenser er raskest"],
+    forklaring:
+      "Ca. 20–25 % ekstra plass gir korte probesekvenser uten å sløse. 1151 er et primtall som passer for h₁ = x mod p og h₂ = x mod (p−1) + 1. 1024 virker med multiplikativ h₁ og h₂ = 2|x| + 1, som alltid er oddetall. 971 gir en nesten full tabell (α ≈ 1), og 1583 og 2048 sløser plass.",
+  },
+  {
+    id: "telle-under-n",
+    kapittel: "tellesortering",
+    type: "begrep",
+    sporsmal: "Kan en algoritme sortere n heltall asymptotisk raskere enn O(n)? (2015H 5a)",
+    alternativer: [
+      "Nei, den må se på hvert tall minst én gang",
+      "Ja, med tellesortering når k er liten nok",
+      "Ja, radixsortering klarer O(log n)",
+      "Nei, grensen er Ω(n log n) for alle sorteringer",
+    ],
+    forklaring:
+      "Et tall som hoppes over, kan stå på feil plass, så algoritmen må lese alle n. Tellesortering er Θ(n + k), aldri under n. Ω(n log n) gjelder bare sammenligningsbaserte sorteringer.",
+  },
+  {
+    id: "flyt-bevis",
+    kapittel: "flyt",
+    type: "begrep",
+    sporsmal: "Du har funnet en flyt med flytøkende veier. Hvordan vet du at den er maksimal? (2014H 8c)",
+    alternativer: [
+      "Restnettet har ingen vei fra K til S",
+      "Alle kantene ut fra K er fulle",
+      "Du har brukt alle veiene fra K til S",
+      "Flyten er lik summen av alle kapasiteter",
+    ],
+    forklaring:
+      "Finnes det ingen flytøkende vei i restnettet, kan ikke flyten økes, og den er maksimal. Kantene ut fra K trenger ikke være fulle: flaskehalsen kan ligge lenger inne. Det samme tallet får du som kapasiteten til det minste snittet.",
+  },
+  {
+    id: "huff-hoyde",
+    kapittel: "komprimering",
+    type: "valg",
+    sporsmal: "Et Huffmantre har 15 ulike tegn. Hva er laveste og høyeste mulige høyde? (2014H 5d)",
+    alternativer: ["4 og 14", "4 og 15", "3 og 14", "4 og 8"],
+    forklaring:
+      "Lavest: et nesten komplett binærtre med 15 løvnoder krever høyde ⌈log₂ 15⌉ = 4. Høyest: hver indre node har et løvbarn, som en lang stige. Da gir 15 løvnoder 14 indre noder og høyde 14. Det skjer når frekvensene vokser raskt, som Fibonacci-tall.",
+  },
+  {
+    id: "lz-fort",
+    kapittel: "komprimering",
+    type: "tracing",
+    sporsmal:
+      "Lempel-Ziv på «fort, fortere, fortest» (2015H 4b). [x,y] betyr «gå x tegn tilbake og kopier y tegn». Hva er riktig koding?",
+    mono: true,
+    alternativer: ["fort, [6,4]ere[9,7]st", "fort, [6,4]ere[8,7]st", "fort, [4,6]ere[7,9]st", "fort, [6,4]ere[9,7]est"],
+    forklaring:
+      "Andre «fort» starter 6 tegn etter den første, så [6,4]. Etter «fortere» står vi på posisjon 13, og «, forte» fra posisjon 4 er 9 tegn tilbake og 7 tegn langt. Det fjerde pakkes ut til «, forteest», med én e for mye. «[4,6]» bytter om avstand og lengde.",
+  },
+  {
+    id: "bwt-auauau",
+    kapittel: "komprimering",
+    type: "tracing",
+    sporsmal: "Burrows-Wheeler-transformasjon av «auauau» med sluttegnet $, som sorteres etter alle bokstaver (2019H 5a). Hva blir siste kolonne?",
+    mono: true,
+    alternativer: ["$uuaaau", "uuu$aaa", "aaa$uuu", "$uuuaaa"],
+    forklaring:
+      "Rotasjoner av «auauau$», sortert med $ sist: auauau$, auau$au, au$auau, uauau$a, uau$aua, u$auaua, $auauau. Siste kolonne er $, u, u, a, a, a, u. «uuu$aaa» får du med $ først. Det godtok sensor også, men ikke uten å si hvor $ sorteres.",
+  },
+  {
+    id: "np-delsum-klasse",
+    kapittel: "np",
+    type: "begrep",
+    sporsmal: "Gitt n positive og negative heltall: finnes en delmengde med sum 0? Hvor hører problemet hjemme? (2014H 6b)",
+    alternativer: [
+      "NP-komplett: 2ⁿ delmengder, men et svar sjekkes i O(n)",
+      "P: sorter tallene og søk fra begge ender i O(n log n)",
+      "NP-hard, men ikke i NP, fordi svaret ikke kan sjekkes",
+      "Uløselig, på samme måte som haltingproblemet",
+    ],
+    forklaring:
+      "Det finnes 2ⁿ delmengder, og ingen polynomisk algoritme er kjent. Gitt et forslag summerer du det i O(n), så problemet er i NP, og delsum er NP-komplett. To-peker-søket finner bare par med sum 0, ikke vilkårlige delmengder.",
+  },
 ];

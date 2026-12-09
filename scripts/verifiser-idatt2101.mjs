@@ -394,6 +394,13 @@ function huffmanLengder(tekst) {
   }
   return lengde;
 }
+// LZ med referanser [tilbake,lengde]: pakker ut, så fasiten kan sjekkes mot originalteksten.
+const lzUt = (kode) => kode.split(/(\[\d+,\d+\])/).reduce((ut, del) => {
+  const m = del.match(/^\[(\d+),(\d+)\]$/);
+  if (!m) return ut + del;
+  const start = ut.length - Number(m[1]);
+  return ut + ut.slice(start, start + Number(m[2]));
+}, "");
 const naiveForsøk = (tekst, ord) => tekst.length - ord.length + 1;
 const sup = (x) => String(x).replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
 const sub = (x) => String(x).replace(/\d/g, (d) => "₀₁₂₃₄₅₆₇₈₉"[d]);
@@ -428,6 +435,13 @@ function master(a, b, k) {
   // 2025H 3a: «ratata»
   assert.equal(bwt("ratata", true), "rtt$aaa");
   assert.equal(bwt("ratata", false), "attr$aa");
+  // 2019H 5a: «auauau», løsningsforslaget godtar begge plasseringene av sluttegnet
+  assert.equal(bwt("auauau", true), "$uuaaau");
+  assert.equal(bwt("auauau", false), "uuu$aaa");
+  // 2015H 4b: «fort, [6,4]ere[9,7]st»
+  assert.equal(lzUt("fort, [6,4]ere[9,7]st"), "fort, fortere, fortest");
+  // 2014H 5c: 147 bits med Huffman på 44 tegn
+  assert.equal(huffmanBits("dette er en helt annen tekst enn den forrige"), 147);
   // Teknikker: «spennende_pennevenner» gir 53 bit. Cheatsheet: «settekasse» gir 22 bit.
   assert.equal(huffmanBits("spennende_pennevenner"), 53);
   assert.equal(huffmanBits("settekasse"), 22);
@@ -441,6 +455,12 @@ function master(a, b, k) {
   assert.equal(master(1, 2, 0), "Θ(log n)"); // binærsøk / eldre prog_d
   assert.equal(master(2, 2, 1), "Θ(n log n)"); // flettesortering
   assert.equal(master(2, 2, 0), "Θ(n)"); // finnHøyde
+  assert.equal(master(4, 4, 1), "Θ(n log n)"); // 2013H 1b
+  assert.equal(master(4, 2, 2), "Θ(n² log n)"); // 2013H 1d
+  assert.equal(master(2, 2, 1), "Θ(n log n)"); // 2014H 1c
+  assert.equal(master(1, 2, 1), "Θ(n)"); // 2015H 1h quickselect
+  assert.equal(master(1, 2, 2), "Θ(n²)"); // 2019H 6c
+  assert.equal(master(4, 2, 0), "Θ(n²)"); // 2019H 6d
   // Quicksort må faktisk sortere
   for (let r = 0; r < 500; r++) {
     const a = Array.from({ length: 1 + (r % 40) }, () => Math.floor(Math.random() * 20));
@@ -484,12 +504,15 @@ export const fasit = {
   "heap-lag": (q) => fmt(lagHeap(T(q))),
   "heap-min-innsett": (q) => fmt(byggVedInnsetting(T(q), minst)),
   "heap-max-innsett": (q) => fmt(byggVedInnsetting(T(q), maks)),
+  "heap-max-2018": (q) => fmt(byggVedInnsetting(T(q), maks)),
+  "heap-min-2019": (q) => fmt(byggVedInnsetting(T(q), minst)),
   "heap-hent": (q) => fmt(hentMaks(T(q)).heap),
   "heap-sort2": (q) => (krev(q, "to runder"), fmt(heapsort(T(q), 2))),
   "heap-indeks": (q) => (krev(q, "indeks 5"), `Barn ${2 * 5 + 1} og ${2 * 5 + 2}, forelder ${(5 - 1) >> 1}`),
   // trær
   "bst-preorden": (q) => pre(bst(T(q))).join(" "),
   "bst-postorden": (q) => post(bst(T(q))).join(" "),
+  "bst-post-2019": (q) => post(bst(T(q))).join(" "),
   "bst-hoyde": (q) => String(hoyde(bst(T(q)))),
   "bst-slett": (q) => (krev(q, "Slett 3"), pre(slett(bst(T(q)), 3)).join(" ")),
   // lister
@@ -527,6 +550,11 @@ export const fasit = {
     String(ryggsekk([[2, 3], [3, 4], [4, 5], [5, 6]], 5))),
   // komprimering
   "bwt-mamma": (q) => (krev(q, "«mamma»", "før"), bwt("mamma", false)),
+  "bwt-auauau": (q) => (krev(q, "«auauau»", "etter"), bwt("auauau", true)),
+  "lz-fort": (q) => { krev(q, "«fort, fortere, fortest»"); const r = q.alternativer[0]; return lzUt(r) === "fort, fortere, fortest" ? r : "feil"; },
+  "rek-2013d": (q) => (krev(q, "d(n / 2, tab, m - 8)", "j < n"), master(4, 2, 2)),
+  "rek-2019d": (q) => (krev(q, "2 * x / 3 - 1"), master(4, 2, 0)),
+  "rek-2019c": (q) => (krev(q, "oppg_c(n / 2, tab, x / 3)", "k = n"), master(1, 2, 2)),
   "huff-bits": (q) => (krev(q, "«abrakadabra»"), String(huffmanBits("abrakadabra"))),
   "huff-a": (q) => (krev(q, "«abrakadabra»"), String(huffmanLengder("abrakadabra").a)),
   "mtf": (q) => (krev(q, "«bbaaac»", "a, b, c"), mtf("bbaaac", "abc")),
@@ -562,6 +590,7 @@ for (const q of quiz) {
   sjekket++;
   if (q.alternativer[0] !== svar) feil.push(`${q.id}: fasit «${q.alternativer[0]}», beregnet «${svar}»`);
   for (const a of q.alternativer.slice(1)) if (a === svar) feil.push(`${q.id}: feilsvaret «${a}» er også riktig`);
+  if (q.id === "lz-fort") for (const a of q.alternativer.slice(1)) if (lzUt(a) === "fort, fortere, fortest") feil.push(`${q.id}: feilsvaret «${a}» pakkes også ut riktig`);
 }
 
 console.log(`Selvtest OK. ${sjekket} av ${quiz.length} spørsmål har beregnet fasit som stemmer.`);

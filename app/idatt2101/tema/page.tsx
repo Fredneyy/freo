@@ -18,7 +18,7 @@ export default function Temaer() {
         <h1 className="text-3xl font-semibold tracking-tight">Temaer</h1>
         <p className="text-zinc-600 dark:text-zinc-400">
           Hvert tema har kort forklaring, kjøretider, når det brukes, typiske feller og hvordan det er spurt om på
-          eksamen. Prikkene viser hvor ofte temaet har vært på eksamen (●●●●● = hver gang).
+          eksamen. Prikkene viser hvor ofte temaet har vært på eksamen (●●●●● = så godt som hvert år).
         </p>
       </section>
 
