@@ -173,18 +173,6 @@ const a4: [string, string][] = [
 
 const plan: { dag: string; okter: [string, ReactNode][] }[] = [
   {
-    dag: "Onsdag 9.12, kveld",
-    okter: [
-      [
-        "Valgfritt, 1 time",
-        <>
-          <Link href="/idatt2101/eksamensmodus" className="underline">Eksamensmodus</Link> med 20 spørsmål. Se hva du bommer på, og
-          start på A4-arket med det du må slå opp.
-        </>,
-      ],
-    ],
-  },
-  {
     dag: "Torsdag 10.12",
     okter: [
       [
