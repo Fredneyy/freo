@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import SkjulEtter from "../SkjulEtter";
 import { finnTema } from "@/content/idatt2101/temaer";
 
 export const metadata: Metadata = { title: "Eksamensguide · IDATT2101" };
@@ -171,9 +172,23 @@ const a4: [string, string][] = [
   ["NP", "P, NP, NPC og NP-hard i én linje hver. Haltingbeviset i tre linjer. Tre NPC-problemer med beskrivelse."],
 ];
 
-const plan: { dag: string; okter: [string, ReactNode][] }[] = [
+const plan: { dag: string; slutt: string; okter: [string, ReactNode][] }[] = [
+  {
+    dag: "Onsdag 9.12, kveld",
+    slutt: "2026-12-10T00:00:00+01:00",
+    okter: [
+      [
+        "Valgfritt, 1 time",
+        <>
+          <Link href="/idatt2101/eksamensmodus" className="underline">Eksamensmodus</Link> med 20 spørsmål. Se hva du bommer på, og
+          start på A4-arket med det du må slå opp.
+        </>,
+      ],
+    ],
+  },
   {
     dag: "Torsdag 10.12",
+    slutt: "2026-12-11T00:00:00+01:00",
     okter: [
       [
         "Økt 1",
@@ -208,6 +223,7 @@ const plan: { dag: string; okter: [string, ReactNode][] }[] = [
   },
   {
     dag: "Fredag 11.12",
+    slutt: "2026-12-12T00:00:00+01:00",
     okter: [
       [
         "Formiddag, 4 timer",
@@ -231,6 +247,7 @@ const plan: { dag: string; okter: [string, ReactNode][] }[] = [
   },
   {
     dag: "Lørdag 12.12",
+    slutt: "2026-12-13T00:00:00+01:00",
     okter: [["Eksamen kl. 09:00", "Ta med A4-arket og studentkortet, og sjekk rommet i Studentweb kvelden før."]],
   },
 ];
@@ -417,7 +434,8 @@ export default function Guide() {
         </p>
         <div className="space-y-4">
           {plan.map((d) => (
-            <div key={d.dag} className="space-y-2">
+            <SkjulEtter key={d.dag} til={d.slutt}>
+            <div className="space-y-2">
               <h3 className="font-semibold">{d.dag}</h3>
               <ol className={liste}>
                 {d.okter.map(([n, x]) => (
@@ -428,6 +446,7 @@ export default function Guide() {
                 ))}
               </ol>
             </div>
+            </SkjulEtter>
           ))}
         </div>
       </section>
