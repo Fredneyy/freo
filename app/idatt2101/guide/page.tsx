@@ -25,6 +25,29 @@ const Ts = ({ s }: { s: string[] }) =>
     </span>
   ));
 
+// PDF-ene er kopier av pensum/IDATT2101/tidligere-eksamen, med ryddige navn i public/idatt2101/eksamen.
+const medLf = ["2013H", "2014H", "2015H", "2019H", "2024H", "2025H"];
+const pdf = { target: "_blank", rel: "noopener noreferrer", className: "underline" } as const;
+
+/** Lenke til et tidligere eksamenssett, og til løsningsforslaget når det finnes. */
+function E({ e }: { e: string }) {
+  return (
+    <>
+      <a href={`/idatt2101/eksamen/${e}.pdf`} {...pdf}>
+        {e}
+      </a>
+      {medLf.includes(e) && (
+        <>
+          {" "}
+          <a href={`/idatt2101/eksamen/${e}-lf.pdf`} {...pdf} className="text-xs text-zinc-500 underline">
+            LF
+          </a>
+        </>
+      )}
+    </>
+  );
+}
+
 const h2 = "text-xl font-semibold";
 const boks = "rounded-xl border border-zinc-200 p-5 dark:border-zinc-800";
 const dempet = "text-zinc-600 dark:text-zinc-400";
@@ -193,15 +216,15 @@ const plan: { dag: string; slutt: string; okter: [string, ReactNode][] }[] = [
       [
         "Økt 1",
         <>
-          <Ts s={["kompleksitet", "rekursjon"]} />. Les temasidene, ta quizen, og analyser 2024H oppgave 1 uten å se på fasiten.
-          Ta så kjøretidsoppgavene fra 2019H (6), 2014H (1) og 2013H (1), og sjekk mot løsningsforslagene.
+          <Ts s={["kompleksitet", "rekursjon"]} />. Les temasidene, ta quizen, og analyser <E e="2024H" /> oppgave 1 uten å se på fasiten.
+          Ta så kjøretidsoppgavene fra <E e="2019H" /> (6), <E e="2014H" /> (1) og <E e="2013H" /> (1), og sjekk mot løsningsforslagene.
         </>,
       ],
       [
         "Økt 2",
         <>
-          Grafer: <Ts s={["grafer", "korteste-vei", "spenntre", "flyt"]} />. Løs grafoppgaven fra 2024H (flyt, SCC, MST og
-          topologisk) for hånd og sjekk mot fasiten. Er det tid, ta 2015H oppgave 3, som har flyt, topologisk sortering, MST og
+          Grafer: <Ts s={["grafer", "korteste-vei", "spenntre", "flyt"]} />. Løs grafoppgaven fra <E e="2024H" /> (flyt, SCC, MST og
+          topologisk) for hånd og sjekk mot fasiten. Er det tid, ta <E e="2015H" /> oppgave 3, som har flyt, topologisk sortering, MST og
           SCC på samme graf.
         </>,
       ],
@@ -216,7 +239,7 @@ const plan: { dag: string; slutt: string; okter: [string, ReactNode][] }[] = [
         "Kveld",
         <>
           <Ts s={["hash", "astjerne", "komprimering", "np"]} />, som roterer i oppgave 2 og 3. Les temasidene og ta quizen. Øv
-          på hash med 2019H oppgave 7 og på Huffman med 2014H oppgave 5. Skriv A4-arket ferdig.
+          på hash med <E e="2019H" /> oppgave 7 og på Huffman med <E e="2014H" /> oppgave 5. Skriv A4-arket ferdig.
         </>,
       ],
     ],
@@ -227,12 +250,18 @@ const plan: { dag: string; slutt: string; okter: [string, ReactNode][] }[] = [
     okter: [
       [
         "Formiddag, 4 timer",
-        "Hele 2025H-settet på papir, 4 timer, bare med A4-arket. Settet og løsningsforslaget ligger i pensum/IDATT2101/tidligere-eksamen.",
+        <>
+          Hele <E e="2025H" />-settet på papir, 4 timer, bare med A4-arket.
+        </>,
       ],
       [
         "Ettermiddag",
         <>
-          Rett mot løsningsforslaget. Gå tilbake til temaene du bommet på, og bruk{" "}
+          Rett mot{" "}
+          <a href="/idatt2101/eksamen/2025H-lf.pdf" {...pdf}>
+            løsningsforslaget
+          </a>
+          . Gå tilbake til temaene du bommet på, og bruk{" "}
           <Link href="/idatt2101" className="underline">svake områder</Link>. Juster A4-arket.
         </>,
       ],
@@ -294,10 +323,10 @@ export default function Guide() {
               <span className="font-medium">Oppgave {m.nr}</span>
               <div className="space-y-1">
                 <p>
-                  <span className="font-mono text-xs text-zinc-500">2024H</span> {m.h24}
+                  <span className="font-mono text-xs text-zinc-500"><E e="2024H" /></span> {m.h24}
                 </p>
                 <p>
-                  <span className="font-mono text-xs text-zinc-500">2025H</span> {m.h25}
+                  <span className="font-mono text-xs text-zinc-500"><E e="2025H" /></span> {m.h25}
                 </p>
                 <p>
                   <span className="font-mono text-xs text-zinc-500">2013–19</span> {m.eldre}
@@ -313,7 +342,7 @@ export default function Guide() {
           <p className="font-medium">De eldre settene (TDAT2005)</p>
           <p className={dempet}>
             Samme emne under gammel kode, med Helge Hafting som faglærer, men fem timer og oppgaver med ulik vekt. Settene fra
-            2013H, 2014H, 2015H og 2019H har løsningsforslag. 2018H har ikke. Alle ligger i pensum/IDATT2101/tidligere-eksamen.
+            <E e="2013H" />, <E e="2014H" />, <E e="2015H" /> og <E e="2019H" /> har løsningsforslag (LF). <E e="2018H" /> har ikke.
           </p>
           <p className={dempet}>
             <strong className="font-medium text-zinc-800 dark:text-zinc-200">Hopp over:</strong> relasjoner, partielle ordninger,
