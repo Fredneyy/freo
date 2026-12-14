@@ -60,43 +60,45 @@ Slides fra 2018–2019 (flipped classroom med video), basert på **Anderson & Da
 
 2023H, 2024H og 2025H, med løsningsforslag. Løsningene på flervalg er markert visuelt i PDF-en og kommer ikke med i tekstuttrekket. De må leses av sidebildene når de brukes.
 
-### Lærebok
+### Bøker
 
-- `bok/osm-rev1.2.pdf`: Max Hailperin, *Operating Systems and Middleware: Supporting Controlled Interaction*, rev. 1.2 (2015). **CC BY-SA 3.0** (sjekket i PDF-en, s. ii). PDF-side = trykt side + 20. Lenke: `https://archive.org/download/osm-rev1.2/osm-rev1.2.pdf#page=<side+20>`.
-- **Hailperin er ikke kursboka.** Den dekker tråder, scheduling, synkronisering, deadlock, VM, prosesser/beskyttelse, filer og sikkerhet godt. Den mangler eller har bare streif av: FAT, FFS, Banker's algorithm, RCU, MCS, falsk deling, memory barriers, upcalls, base and bounds, Zipf og `pipe`/`dup`.
-- Definisjoner hentes derfor fra slides, in-class-øvinger og eksamensløsninger, fordi sensor retter etter disse. Hailperin brukes som «Read more» med sidetall der den dekker temaet, og temaer den ikke dekker merkes.
-- Innhold som tilpasses fra Hailperin får kildehenvisning og CC BY-SA 3.0-merknad.
+- **Kursboka er OSPP**: Anderson & Dahlin, *Operating Systems: Principles and Practice*. Den er ikke fritt tilgjengelig og ligger ikke i mappen. Temaguiden oppgir OSPP-kapittel (fra øvingsarkene) som henvisning, uten lenke.
+- **Hailperin gjelder bare sikkerhetsmodulen** (avklart med brukeren mandag 14.12): `bok/osm-rev1.2.pdf`, Max Hailperin, *Operating Systems and Middleware: Supporting Controlled Interaction*, rev. 1.2 (2015). **CC BY-SA 3.0** (sjekket i PDF-en, s. ii). PDF-side = trykt side + 20. Lenke: `https://archive.org/download/osm-rev1.2/osm-rev1.2.pdf#page=<side+20>`.
+  - Relevante deler: 11.2 Security Objectives and Principles (s. 468, minste privilegium s. 472), 11.3 User Authentication (s. 474, passord og salt s. 477, tofaktor s. 477), 11.4 Access and Information-Flow Controls (s. 480), 11.5 Viruses and Worms (s. 485, bufferoverflyt s. 487), 9.6.3 Cryptography (s. 435), 7.4 Representing Access Rights (s. 293, tilgangsmatrise s. 295) og setuid (s. 284).
+  - Hailperin dekker ikke stack canaries, ASLR i detalj, Morris-ormen, Kerberos eller Thompsons kompilatorbakdør slik slidene gjør. Der er slides og øvingsark kilde.
+  - Innhold tilpasset fra Hailperin får kildehenvisning og CC BY-SA 3.0-merknad.
+- Definisjoner hentes ellers fra slides, in-class-øvinger og eksamensløsninger, siden sensor retter etter disse.
 
 ### Mangler
 
-- **Slides for scheduling** (trolig Lecture 9) og eventuelt Lecture 11. Scheduling bygges på øvingsarket, eksamenene og Hailperin kap. 3.
+- **Slides for scheduling** (trolig Lecture 9) og eventuelt Lecture 11. Scheduling bygges på øvingsarket og eksamenene.
 - **Canvas-filer** som øvingene viser til: `threadHello-unsafe.c`, `mutex.c`/`no-mutex.c`, `cond.c`, `sem.c`/`sem2.c`, `fops.c`, `fileread_multi.c` (`buffo.c` står i arket).
-- **OSPP** finnes ikke i mappen (ikke fritt lisensiert).
+- **OSPP** (kursboka) finnes ikke i mappen.
 
 ## Temaer (slugs) og eksamensvekt
 
 Vekt 1–5 styrer eksamensmodus. Poeng er summen over 2023H–2025H.
 
-| # | Slug | Tema | Slides | Hailperin | Eksamen (poeng 23/24/25) | Vekt |
+| # | Slug | Tema | Slides | Bok | Eksamen (poeng 23/24/25) | Vekt |
 |---|---|---|---|---|---|---|
-| 1 | intro | OS roles, reliability, availability, virtualisation | L1 | 1.2–1.3 | 4 / 4 / 0 | 2 |
-| 2 | kernel | Dual mode, interrupts, traps, exceptions, syscalls, upcalls/signals, VM player | L2 | 2.4–2.5, 7.3, 7.5.2 | 12 / 6 / 8 | 4 |
-| 3 | process-api | fork/exec/wait, file descriptors, pipes, shell, stack/heap, argv | L3 | 7.2, 8.3 | 20 / 26 / 24 | 5 |
-| 4 | threads | Thread abstraction, pthreads, yield, cooperative vs. preemptive, TCB | L4 | 2 | 14 / 20 / 6 | 5 |
-| 5 | synchronisation | Races, locks, condvars, semaphores, spinlocks, Mesa/Hoare, barriers | L7 | 4.1–4.6 | 10 / 4 / 10 | 5 |
-| 6 | multi-object | Cache coherence, false sharing, MCS, RCU, deadlock, Banker's | L8 | 4.7 | 2 / 6 / 5 | 3 |
-| 7 | scheduling | FIFO, SJF, RR (quantum), priority, MLFQ, metrics | – | 3 | 12 / 4 / 3 | 4 |
-| 8 | address-translation | Base and bounds, segmentation, paging, multi-level, TLB, ASLR | L5 | 6.1–6.3 | 0 / 17 / 14 | 5 |
-| 9 | caching-vm | Locality, write-through/back, demand paging, COW, zero-on-ref, MIN/FIFO/LRU/Clock, working set | L6 | 6.2, 6.4 | 9 / 0 / 19 | 5 |
-| 10 | storage | Disk/flash, seek/rotation/transfer, FIFO/SSTF, file API, fsync | L10 | 8.2–8.3 | 2 / 0 / 0 | 2 |
-| 11 | file-systems | FAT, FFS/inode, NTFS/MFT, directories, links | 13-filesys | 8.4–8.6 | 4 / 11 / 6 | 4 |
-| 12 | security | Least privilege, passwords/salt, crypto, buffer overflow, canaries, ASLR, worms | L12 | 11, 7.4 | 11 / 2 / 4 | 3 |
+| 1 | intro | OS roles, reliability, availability, virtualisation | L1 | OSPP 1 | 4 / 4 / 0 | 2 |
+| 2 | kernel | Dual mode, interrupts, traps, exceptions, syscalls, upcalls/signals, VM player | L2 | OSPP 2 | 12 / 6 / 8 | 4 |
+| 3 | process-api | fork/exec/wait, file descriptors, pipes, shell, stack/heap, argv | L3 | OSPP 3 | 20 / 26 / 24 | 5 |
+| 4 | threads | Thread abstraction, pthreads, yield, cooperative vs. preemptive, TCB | L4 | OSPP 4 | 14 / 20 / 6 | 5 |
+| 5 | synchronisation | Races, locks, condvars, semaphores, spinlocks, Mesa/Hoare, barriers | L7 | OSPP 5 | 10 / 4 / 10 | 5 |
+| 6 | multi-object | Cache coherence, false sharing, MCS, RCU, deadlock, Banker's | L8 | OSPP 6 | 2 / 6 / 5 | 3 |
+| 7 | scheduling | FIFO, SJF, RR (quantum), priority, MLFQ, metrics | – | OSPP 7 (+ OSTEP 8) | 12 / 4 / 3 | 4 |
+| 8 | address-translation | Base and bounds, segmentation, paging, multi-level, TLB, ASLR | L5 | OSPP 8 | 0 / 17 / 14 | 5 |
+| 9 | caching-vm | Locality, write-through/back, demand paging, COW, zero-on-ref, MIN/FIFO/LRU/Clock, working set | L6 | OSPP 9 | 9 / 0 / 19 | 5 |
+| 10 | storage | Disk/flash, seek/rotation/transfer, FIFO/SSTF, file API, fsync | L10 | OSPP 11–12 | 2 / 0 / 0 | 2 |
+| 11 | file-systems | FAT, FFS/inode, NTFS/MFT, directories, links | 13-filesys | OSPP 13 | 4 / 11 / 6 | 4 |
+| 12 | security | Least privilege, passwords/salt, crypto, buffer overflow, canaries, ASLR, worms | L12 | Hailperin 11, 9.6.3, 7.4 | 11 / 2 / 4 | 3 |
 
 Virtualisering legges under `kernel` (VM player, upcall) og `intro` (virtualisering som illusjon). IPC legges under `process-api` (pipe/dup2) og `synchronisation` (CSP).
 
 ## Øvingsformater
 
-1. **Temaguide** (engelsk): kort forklaring, begreper med kursets ordlyd, eksamensfeller, libc/syscalls med man-seksjon, Hailperin-lenke med side, og hvordan temaet er spurt om på eksamen.
+1. **Temaguide** (engelsk): kort forklaring, begreper med kursets ordlyd, eksamensfeller, libc/syscalls med man-seksjon, OSPP-kapittel (Hailperin-lenke med side for sikkerhet), og hvordan temaet er spurt om på eksamen.
 2. **Quiz per tema**:
    - a) Flervalg der `alternativer[0]` er riktig. Gjenbruker motoren fra IDATT2101.
    - b) Auto-rettet med eksakt fasit: ett eller flere felt (tall eller tekst, normalisert). Brukes til «what does this print», antall prosesser, adresseoversettelse, scheduling, page faults og Banker's.
@@ -114,7 +116,7 @@ Virtualisering legges under `kernel` (VM player, upcall) og `intro` (virtualiser
 
 0. ✅ Inventar og plan (denne fila)
 1. Emneside og forside
-2. Temaguide (`content/idatt2202/temaer.ts`) med Hailperin-lenker
+2. Temaguide (`content/idatt2202/temaer.ts`) med OSPP-henvisninger og Hailperin-lenker for sikkerhet
 3. Quiz (MC, auto, langsvar) og verifikasjonsscript, med C-snippets kjørt i Docker
 4. C practice og eksamensmodus
 5. Eksamensguide med leseplan (eksamen lørdag 19.12)
