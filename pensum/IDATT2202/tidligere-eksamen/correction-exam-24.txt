@@ -1,0 +1,7 @@
+Question 21 should read:
+
+if (f == 0)
+
+and not
+
+if (f > 0)
