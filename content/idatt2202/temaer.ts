@@ -26,6 +26,8 @@ export type Tema = {
   /** Hailperin-sider (trykt side). Bare for sikkerhet. */
   hailperin?: { side: number; kapittel: string }[];
   kjerne: string;
+  /** Kjernen i korte punkter, vist over kjerne-teksten. */
+  stikkord?: string[];
   begreper: [string, string][];
   feller: string[];
   /** [funksjon(man-seksjon), hva den gjør] */
@@ -51,6 +53,13 @@ export const temaer: Tema[] = [
     ospp: "OSPP ch. 1",
     kjerne:
       "An operating system is software to manage a computer's resources for its users and applications. The lecture gives it three roles: 1) Referee: resource allocation among users and applications, isolation of users and applications from each other, and communication between them. 2) Illusionist: each application appears to have the entire machine to itself, with an infinite number of processors, (near) infinite memory, reliable storage and reliable network transport. 3) Glue: libraries, user interface widgets and other common services. Providing the illusion of resources that may not be physically present is what the course calls virtualisation. The challenges an OS must meet are reliability, availability, security, privacy, portability and performance.",
+    stikkord: [
+      "OS = software that manages the computer's resources for users and applications",
+      "Three roles: referee (allocate, isolate, communicate) · illusionist (virtualisation) · glue (common services)",
+      "Virtualisation = the illusion of resources that may not be physically present",
+      "Six challenges: reliability, availability, security, privacy, portability, performance",
+      "Availability ↑ when MTTF ↑ or MTTR ↓",
+    ],
     begreper: [
       ["Referee", "Allocates resources, isolates users and applications from each other, and lets them communicate."],
       ["Illusionist", "Gives each application the illusion of having the whole machine: infinite processors, near-infinite memory, reliable storage and network."],
@@ -87,6 +96,15 @@ export const temaer: Tema[] = [
     ospp: "OSPP ch. 2",
     kjerne:
       "A process is an instance of a program, running with limited rights. The hardware supports this with dual-mode operation: in kernel mode code executes with the full privileges of the hardware, and in user mode only with the privileges the kernel grants. The hardware needs privileged instructions, limits on memory accesses, a timer that regains control from a looping program, and a safe way to switch modes. User mode switches to kernel mode on three events: 1) interrupts, triggered by the timer and I/O devices; 2) exceptions, triggered by unexpected or malicious program behaviour; 3) system calls, a request by the program for the kernel to do an operation on its behalf through a limited number of carefully coded entry points. Kernel mode returns to user mode when a new process or thread starts, on return from an interrupt, exception or system call, on a context switch, and on an upcall (UNIX signal). Interrupts are taken safely through an interrupt vector (a table of handlers set up by the kernel), an atomic transfer of control, and transparent restartable execution. The handler runs on a per-processor interrupt stack in kernel memory, because the kernel cannot trust the user process's stack.",
+    stikkord: [
+      "Process = instance of a program running with limited rights",
+      "Dual mode: kernel mode (all privileges) vs user mode (what the kernel grants)",
+      "Hardware needs: privileged instructions, memory limits, timer, safe mode switch",
+      "User → kernel: interrupt (async: timer, I/O) · exception (sync: fault) · system call (sync: request)",
+      "Kernel → user: new process/thread, return from interrupt/exception/syscall, context switch, upcall (signal)",
+      "Safe entry: interrupt vector + atomic transfer + restartable execution",
+      "Handler runs on a per-processor interrupt stack in kernel memory: the user stack cannot be trusted",
+    ],
     begreper: [
       ["Process", "An instance of a program, running with limited rights. It has one or more threads and an address space (its set of rights: memory it can access and other permissions)."],
       ["Dual-mode operation", "Kernel mode: full hardware privileges. User mode: only the privileges the kernel grants."],
@@ -154,6 +172,16 @@ int main(void) {
     ospp: "OSPP ch. 3",
     kjerne:
       "UNIX splits process creation in two. fork creates a copy of the current process and starts it running; it takes no arguments. Both processes continue right after fork: it returns 0 in the child and the child's pid in the parent (−1 on error). exec changes the program being run by the current process and does not return on success. wait makes the parent block until a child has exited and collects its exit status. A shell is a loop: read a line, fork, exec the program in the child, wait in the parent. Windows CreateProcess instead creates a new process and loads the program from disk in one call. UNIX I/O is uniform (open, close, read, write for files, devices and pipes), you open before use and get a file descriptor, data is byte-oriented and kernel-buffered, and you close explicitly. pipe creates a one-way channel between processes, and dup2 redirects a descriptor, which is how a shell implements | and >. Memory in a process: code (text), static data (globals), heap for dynamic memory (malloc) and a stack for local variables and return addresses.",
+    stikkord: [
+      "fork → copy of the process · returns 0 in the child, the child's pid in the parent, −1 on error",
+      "exec → replaces the running program · returns only on error",
+      "wait → parent blocks until a child exits, collects its status",
+      "Shell = loop: read line → fork → exec in child → wait in parent",
+      "Windows CreateProcess = create + load program in one call",
+      "UNIX I/O: open → file descriptor → read/write → close · same calls for files, devices, pipes",
+      "pipe + dup2 → how the shell does | and >",
+      "Memory: code · data (globals) · heap (malloc) · stack (locals, return addresses)",
+    ],
     begreper: [
       ["fork", "Creates a copy of the current process. Returns 0 in the child, the child's pid in the parent, −1 on error. The child gets its own copy of the address space (with copy-on-write in practice)."],
       ["exec", "Replaces the program of the current process: loads it into the address space, copies the arguments, starts at the entry point. Returns only on error."],
@@ -238,6 +266,15 @@ int main(void) {
     ospp: "OSPP ch. 4",
     kjerne:
       "A thread is a single execution sequence that represents a separately schedulable task. The thread abstraction gives the illusion of an infinite number of processors, where threads execute with variable speed, so programs must be designed to work with any schedule. Threads in a process share code, globals and heap; each has its own stack and registers, kept in a thread control block (TCB). The thread API is thread_create, thread_yield, thread_join and thread_exit; with POSIX threads that is pthread_create, sched_yield, pthread_join and pthread_exit. On Linux pthread_create becomes a clone system call with flags to share the address space, file descriptors and signal handlers, while fork is clone without sharing. A context switch is voluntary (yield, join on an unfinished thread) or involuntary (an interrupt or exception, or a higher-priority thread). With kernel threads the kernel switches; with user-level (green) threads a library does it inside one process, and preemption comes from a timer signal.",
+    stikkord: [
+      "Thread = one execution sequence, scheduled separately",
+      "Abstraction: infinite virtual processors with unpredictable speed → correct for any schedule",
+      "Shared: code, globals, heap · own: stack and registers (in the TCB)",
+      "API: pthread_create, sched_yield, pthread_join, pthread_exit",
+      "Linux: pthread_create and fork are both clone, with different sharing flags",
+      "Context switch: voluntary (yield, join) or involuntary (interrupt, higher priority)",
+      "Kernel threads: the kernel switches · green threads: a library switches inside one process",
+    ],
     begreper: [
       ["Thread", "A single execution sequence that represents a separately schedulable task."],
       ["Thread abstraction", "Each thread runs on its own virtual processor with unpredictable and variable speed (2023 Q13, 2025 Q9)."],
@@ -309,6 +346,15 @@ int main(void) {
     ospp: "OSPP ch. 5",
     kjerne:
       "When threads read and write shared memory concurrently, the result depends on the schedule, the compiler and hardware may reorder instructions, and multi-word operations are not atomic. A race condition is when the output of a concurrent program depends on the order of operations between threads. Mutual exclusion means only one thread does a particular thing at a time, and the code it protects is a critical section. A lock is acquired before the critical section and released after; all synchronisation involves waiting. A condition variable lets a thread wait inside a critical section: wait atomically releases the lock and gives up the processor, and reacquires the lock when woken; signal wakes one waiter and broadcast wakes all. Always wait in a while loop, because with Mesa semantics the woken thread only goes on the ready list and the state may have changed before it runs. A semaphore has a non-negative integer value: P waits until it is greater than zero and decrements it, V increments it. Locks are implemented by disabling interrupts on a uniprocessor and with atomic read-modify-write instructions (test-and-set, compare-and-swap) and spinlocks on a multiprocessor.",
+    stikkord: [
+      "Race condition = the result depends on the order of operations between threads",
+      "Critical section = code only one thread may run at a time (mutual exclusion)",
+      "Lock: acquire before, release after",
+      "Condition variable: wait releases the lock and sleeps atomically · signal wakes one · broadcast wakes all",
+      "Mesa semantics → always wait in a while loop",
+      "Semaphore: P waits for > 0 and decrements · V increments · initialised to 1 = lock",
+      "Implementation: disable interrupts (uniprocessor) · test-and-set / compare-and-swap, spinlocks (multiprocessor)",
+    ],
     begreper: [
       ["Race condition", "The output of a concurrent program depends on the order of operations between threads."],
       ["Mutual exclusion", "Only one thread does a particular thing at a time."],
@@ -373,6 +419,15 @@ pthread_mutex_unlock(&lock);`,
     ospp: "OSPP ch. 6",
     kjerne:
       "With many locks in a large program we get problems with performance, correctness and deadlock. A program with many threads can still be slow on a multiprocessor because of thread creation overhead, lock contention, shared data pinging between cores, and false sharing. Cache coherence makes the system behave as if there is one copy of the data: any number of caches may hold a read-only copy, but at most one may hold a modified copy, and a write first invalidates all other copies. Because coherence works on whole cache lines, two cores writing different variables in the same line keep invalidating each other's cache. Contention is reduced with fine-grained locking, per-processor data structures and ownership (staged) architectures, and when locks stay busy with MCS locks or read-copy-update (RCU). A deadlock is circular waiting for resources. It needs four conditions: limited access to resources, no preemption, multiple independent requests (wait while holding) and a circular chain of requests. Deadlock can be prevented by limiting behaviour (enough resources, no wait while holding, lock ordering), avoided by predicting the future (Banker's algorithm), or detected and repaired.",
+    stikkord: [
+      "Many locks → problems with performance, correctness and deadlock",
+      "Slow on multicore: creation overhead, lock contention, cache lines pinging, false sharing",
+      "Cache coherence: many read copies or one modified copy · a write invalidates the others",
+      "False sharing: different variables in the same cache line → constant invalidation",
+      "Less contention: fine-grained locks, per-processor data, MCS locks, RCU",
+      "Deadlock needs all four: limited access, no preemption, wait while holding, circular wait",
+      "Handle it: prevent (lock ordering) · avoid (Banker's) · detect and repair",
+    ],
     begreper: [
       ["Cache coherence", "The system behaves as if there is one copy of the data. Read: any number of copies. Write: invalidate all other copies first, then keep the modified copy (write back)."],
       ["False sharing", "An entire cache line is presumed shared across cores when the cores in fact reference unique addresses within that line (2023 Q15, 2024 Q15)."],
@@ -413,6 +468,15 @@ pthread_mutex_unlock(&lock);`,
     ospp: "OSPP ch. 7",
     kjerne:
       "A scheduling policy decides what to do next when several threads are ready to run. The lecture measures it with latency/response time (how long a task takes to complete), throughput, overhead, fairness and predictability. FIFO runs tasks in arrival order until they complete or give up the processor: simple, minimal overhead, and optimal for average response time when tasks are equal in size, but poor when sizes vary. Shortest job first (SJF, often called shortest remaining time first, SRTF) always runs the task with the least remaining work: optimal for average response time, but it can starve long tasks and is pessimal in variance. Round robin gives each task the CPU for a fixed time quantum and puts it back in line if it does not finish. With variable task sizes it approximates SJF; with equal sizes it gives very poor average response time. A short quantum gives responsiveness but high switching overhead; a long one gives less overhead and approaches FIFO. Max-min fairness gives I/O-bound tasks what they need first and splits the rest evenly. A multi-level feedback queue (MFQ) is a set of round-robin queues with different priorities: high-priority queues have short time slices, new tasks start at the top, and a task that uses its whole slice drops one level. On multiprocessors, per-processor ready lists with affinity scheduling reuse the cache, and gang scheduling runs the threads of a parallel program at the same time.",
+    stikkord: [
+      "Metrics: response time, throughput, overhead, fairness, predictability",
+      "FIFO: arrival order · simple · bad when a long job comes first",
+      "SJF/SRTF: least remaining work first · optimal average · can starve long jobs",
+      "Round robin: fixed quantum · ≈ SJF with mixed sizes · bad with equal sizes",
+      "Short quantum → responsive, high overhead · long quantum → approaches FIFO",
+      "MFQ: priority queues of RR · short slices on top · uses whole slice → drops a level",
+      "Multiprocessor: affinity scheduling (reuse cache) · gang scheduling (parallel programs together)",
+    ],
     begreper: [
       ["Response time (two definitions!)", "Slides and 2025 Q12: time until the task completes. Exercise sheet (OSTEP) and 2023 Q17: time from arrival until it first runs. The exam states which one it uses."],
       ["Turnaround time", "Completion time minus arrival time."],
@@ -454,6 +518,14 @@ pthread_mutex_unlock(&lock);`,
     ospp: "OSPP ch. 8",
     kjerne:
       "Every load and store uses a virtual address that the hardware (the MMU) translates to a physical address, using tables the kernel sets up per process. The goals are memory protection, sharing, sparse address spaces, efficiency and portability. Base and bounds gives each process one contiguous region: the hardware adds the base and checks against the bound. It is simple, fast and safe, but cannot protect the code from the program itself, share memory or grow the stack and heap. Segmentation gives each process an array of base-and-bound pairs, one per segment, each with its own permissions; it allows sharing and protection, but causes external fragmentation. Paging splits memory into fixed-size pages: a page table maps each virtual page number (VPN) to a physical frame number (PFN), and the offset passes through unchanged. Free frames are easy to find with a bitmap, and the cost is internal fragmentation. A flat page table for a large sparse address space is huge, so real systems use multi-level page tables, a tree where unused parts are left out. The page tables live in main memory, so a translation lookaside buffer (TLB) caches recent translations to avoid walking the tables.",
+    stikkord: [
+      "Every load/store: virtual address → MMU → physical address, using per-process tables",
+      "Base and bounds: one contiguous region · simple, but no sharing and no growing heap/stack",
+      "Segmentation: base and bound per segment with permissions · external fragmentation",
+      "Paging: VPN → PFN via the page table · offset unchanged · internal fragmentation",
+      "Multi-level page table: tree that leaves out unused parts → fits sparse address spaces",
+      "Page tables live in RAM → the TLB caches recent translations",
+    ],
     begreper: [
       ["Virtual / physical address", "The address the program uses vs the address sent to memory. The MMU translates."],
       ["Base and bounds", "One region per process: physical = base + virtual, if virtual < bound. On a context switch the base and bound registers are saved and restored."],
@@ -501,6 +573,15 @@ pthread_mutex_unlock(&lock);`,
     ospp: "OSPP ch. 9",
     kjerne:
       "A cache is a copy of data that is faster to access than the original. Caching works because of temporal locality (programs reference the same locations again, like the instructions of a loop) and spatial locality (programs reference nearby locations). A write-through cache sends changes immediately to the next level; a write-back cache keeps them until the block is replaced. Demand-paged virtual memory uses memory as a cache for disk: a reference to an invalid page causes a page fault, the kernel finds a frame (evicting a page if needed, and writing it back if it is dirty), reads the page from disk, marks it valid and resumes the process at the faulting instruction. Hardware keeps a modified (dirty) bit and a use (recently used) bit in each page table entry, and the kernel can emulate them with page protection. Memory-mapped files use the same mechanism to give load/store access to a file. When a frame is needed a replacement policy chooses the victim: FIFO, MIN (optimal: the page used farthest in the future), LRU (least recently used, an approximation of MIN), LFU, and Clock/Nth chance (approximations of LRU). FIFO suffers from Belady's anomaly. If the working sets of the running processes do not fit in memory the system thrashes.",
+    stikkord: [
+      "Cache = faster copy · works because of temporal and spatial locality",
+      "Write-through: send writes on at once · write-back: on replacement",
+      "Page fault: invalid page → trap → find frame (evict, write back if dirty) → read from disk → valid → restart",
+      "Hardware keeps a dirty bit and a use bit per page",
+      "Memory-mapped files use the same mechanism",
+      "Replacement: FIFO · MIN (optimal, future) · LRU (past) · Clock (cheap LRU)",
+      "FIFO → Belady's anomaly · working sets too big → thrashing",
+    ],
     begreper: [
       ["Temporal locality", "Memory addresses that have been accessed recently are likely to be used again in the near future (2025 Q1)."],
       ["Spatial locality", "Addresses near recently accessed ones are likely to be accessed in the near future."],
@@ -551,6 +632,14 @@ pthread_mutex_unlock(&lock);`,
     ospp: "OSPP ch. 11–12",
     kjerne:
       "A file system is an abstraction on top of persistent storage. The devices give storage that usually survives crashes, block-level random access and large capacity at low cost, but relatively slow performance: a magnetic disk read takes 10–20 million processor instructions. The file system is an illusionist that hides these limits: persistence even if a crash happens during an update, named files and directories instead of block numbers, byte-addressable data on block devices, caching for performance, and controlled access to shared data. A magnetic disk access costs seek time (move the arm to the track) plus rotational delay (wait for the sector) plus transfer time. Disk scheduling reorders requests: FIFO serves them in arrival order, shortest seek time first (SSTF) serves the nearest track next. Flash has good read performance and worse random writes. The UNIX file API has create, link, unlink, createdir, rmdir, open, close, read, write and seek, and fsync to force modifications to disk.",
+    stikkord: [
+      "File system = illusion on top of slow, block-based, persistent storage",
+      "Disk read ≈ 10–20 million instructions",
+      "Disk access = seek + rotational delay + transfer",
+      "Disk scheduling: FIFO (arrival order) vs SSTF (nearest track first)",
+      "Flash: fast reads, slower random writes",
+      "File API: create, link, unlink, open, close, read, write, seek · fsync forces data to disk",
+    ],
     begreper: [
       ["Seek time", "Time to move the disk arm to the right track."],
       ["Rotational delay", "Time until the wanted sector rotates under the head. Often dominates."],
@@ -594,6 +683,14 @@ pthread_mutex_unlock(&lock);`,
     ospp: "OSPP ch. 13",
     kjerne:
       "A file system needs directories (file name → file metadata, stored as files themselves), file metadata that says where the data blocks are, and a free map. The design challenges are the index structure, the index granularity (block size), free space, locality and reliability. FAT uses a linked list: the file allocation table is a linear map of all blocks, each file is a chain of blocks, and the directory entry stores the first block. It is simple, easy to find free blocks and to append, and still used on thumb drives, but small-file and random access are slow and files fragment. FFS (the Berkeley Fast File System) keeps an inode per file in an inode array: metadata (owner, permissions, times …) and 12 direct data pointers, plus an indirect, a doubly indirect and a triply indirect pointer. This asymmetric tree is shallow for small files and deep for large ones. FFS places a directory's files in the same block group, puts new directories in different groups, and uses first-fit allocation, so small files fragment and large files stay contiguous. NTFS has a master file table (MFT) with flexible 1 KB records for metadata and small data, uses extents (runs of blocks) and journalling. Large directories are stored as B-trees.",
+    stikkord: [
+      "Needs: directories (name → metadata), file metadata (where the blocks are), free map",
+      "FAT: linked list · directory gives the first block · slow random access, fragments",
+      "FFS: inode with 12 direct + indirect, doubly and triply indirect pointers · asymmetric tree",
+      "FFS locality: block groups per directory, first fit, reserve space",
+      "NTFS: MFT with 1 KB records · extents · journalling",
+      "Large directories: B-trees",
+    ],
     begreper: [
       ["FAT", "Linked-list index; the FAT array has one entry per block holding the next block of the file. Free space = entries that are 0."],
       ["FAT volume size", "Entry bits for block numbers × block size. 28 bits and 4096-byte blocks: 2²⁸ × 2¹² = 2⁴⁰ bytes = 1 TB (2023 Q18)."],
@@ -642,6 +739,16 @@ pthread_mutex_unlock(&lock);`,
     ],
     kjerne:
       "Security theory in the lecture rests on principals (users, programs, sysadmins), authorisation (who is permitted to do what), authentication (how do we know who the user is), encryption, and auditing (a record of who changed what). Hailperin defines a system as secure if it is designed, implemented and operated to reduce to an appropriate level the risk that it will fail to meet its owner's objectives, even in the face of adversaries; the classic objectives are confidentiality, integrity, availability and accountability. Authorisation is described by an access control matrix; in Unix each file has owner, group and world permissions, and a setuid program runs with the permissions of its owner. The principle of least privilege says each principal should get the least permission possible to do its work. Passwords should be stored as hashes with a random salt. Symmetric encryption shares one secret key; public-key encryption has a public and a private key per principal. In practice systems are broken through their weakest link, usually a bug: a buffer overflow lets attacker input overwrite other data on the stack, including the return address, and take control of the process. Defences such as stack canaries, ASLR and non-executable stacks raise the cost of an exploit, but only fixing the bug removes it.",
+    stikkord: [
+      "Building blocks: principals, authorisation, authentication, encryption, auditing",
+      "Objectives: confidentiality, integrity, availability, accountability",
+      "Authorisation: access control matrix · Unix owner/group/world · setuid runs as the owner",
+      "Least privilege: give each principal only what it needs",
+      "Passwords: stored as hash + random salt",
+      "Encryption: symmetric (one shared key) vs public key (key pair per principal)",
+      "Weakest link is usually a bug: buffer overflow → overwrite the return address",
+      "Canary, ASLR, non-executable stack raise the cost · only fixing the bug removes it",
+    ],
     begreper: [
       ["Authentication / authorisation", "Authentication: verifying who the user is. Authorisation: what that principal is permitted to do."],
       ["Confidentiality, integrity, availability, accountability", "Hailperin's four classes of security objectives (s. 470)."],

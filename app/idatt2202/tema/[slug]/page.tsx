@@ -61,7 +61,14 @@ export default async function TemaSide({ params }: PageProps<"/idatt2202/tema/[s
 
       <section className="rounded-xl bg-zinc-100 p-5 leading-relaxed dark:bg-zinc-900">
         <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-zinc-500">Kort forklart</h2>
-        <div>
+        {t.stikkord && (
+          <ul className="mb-4 list-disc space-y-1 border-b border-zinc-300 pb-4 pl-5 dark:border-zinc-700">
+            {t.stikkord.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        )}
+        <div className="text-zinc-700 dark:text-zinc-300">
           <Avsnitt tekst={t.kjerne} />
         </div>
       </section>
