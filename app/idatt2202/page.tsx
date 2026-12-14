@@ -13,7 +13,7 @@ const HAILPERIN = "https://archive.org/download/osm-rev1.2/osm-rev1.2.pdf";
 // Seksjoner uten href er ikke laget ennå og vises som «kommer».
 const seksjoner: { href?: string; tittel: string; tekst: string }[] = [
   { href: "/idatt2202/tema", tittel: "Temaer", tekst: "Øvingsguide per tema på engelsk: begreper, eksamensfeller, syscalls og libc-funksjoner med man-seksjon." },
-  { tittel: "Eksamensguide", tekst: "Oppgavetypene, tidsbruk og leseplan frem til eksamen." },
+  { href: "/idatt2202/guide", tittel: "Eksamensguide", tekst: "Oppgavetypene, svaroppskrifter, tidsbruk og leseplan i økter." },
   { href: "/idatt2202/quiz", tittel: "Quiz", tekst: "Flervalg, oppgaver med eksakt fasit (output, adresser, page faults, scheduling) og langsvar med modellsvar." },
   { href: "/idatt2202/c-oving", tittel: "C practice", tekst: "Små programmer du skriver og kompilerer selv med gcc og man-sidene. Løsningsforslag på forespørsel." },
   { href: "/idatt2202/eksamensmodus", tittel: "Eksamensmodus", tekst: "Blandet sett med ca. 40 % flervalg, 30 % auto-rettet og 30 % langsvar, med klokke." },
