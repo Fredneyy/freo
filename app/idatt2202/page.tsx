@@ -16,7 +16,7 @@ const seksjoner: { href?: string; tittel: string; tekst: string }[] = [
   { tittel: "Eksamensguide", tekst: "Oppgavetypene, tidsbruk og leseplan frem til eksamen." },
   { href: "/idatt2202/quiz", tittel: "Quiz", tekst: "Flervalg, oppgaver med eksakt fasit (output, adresser, page faults, scheduling) og langsvar med modellsvar." },
   { href: "/idatt2202/c-oving", tittel: "C practice", tekst: "Små programmer du skriver og kompilerer selv med gcc og man-sidene. Løsningsforslag på forespørsel." },
-  { tittel: "Eksamensmodus", tekst: "Blandet sett med ca. 40 % flervalg, 30 % auto-rettet og 30 % langsvar, med klokke." },
+  { href: "/idatt2202/eksamensmodus", tittel: "Eksamensmodus", tekst: "Blandet sett med ca. 40 % flervalg, 30 % auto-rettet og 30 % langsvar, med klokke." },
 ];
 
 export default function Idatt2202() {
