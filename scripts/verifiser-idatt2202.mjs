@@ -159,7 +159,11 @@ const dir = mkdtempSync(join(tmpdir(), "idatt2202-"));
 const cfiler = [];
 const leggTilC = (navn, kode) => { writeFileSync(join(dir, `${navn}.c`), kode + "\n"); cfiler.push(navn); };
 for (const q of quiz) if (q.kode?.includes("main(")) leggTilC(q.id, q.kode);
-for (const o of ovinger) if (o.losning?.includes("main(")) leggTilC(`ov-${o.id}`, o.losning);
+for (const o of ovinger) {
+  leggTilC(`ov-${o.id}`, o.losning);
+  writeFileSync(join(dir, `ov-${o.id}.args`), (o.args ?? []).join(" "));
+  writeFileSync(join(dir, `ov-${o.id}.in`), o.inndata ?? "");
+}
 // Modellsvar med C kompileres bare (de kjøres ikke: ett av dem er en fork-bombe). Navn som slutter på -k kjøres ikke.
 for (const q of quiz) if (q.type === "langsvar" && q.modellkode) leggTilC(`${q.id}-k`, q.modellkode);
 
@@ -170,7 +174,8 @@ for f in *.c; do
   n=\${f%.c}
   if gcc -Wall -Wextra -Werror -std=c17 -pthread -o /tmp/$n $f 2> $n.err; then
     case $n in *-k) continue;; esac
-    timeout 20 stdbuf -oL /tmp/$n < /dev/null > $n.out 2>/dev/null; echo $? > $n.rc
+    inn=/dev/null; [ -f $n.in ] && inn=$n.in
+    timeout 20 stdbuf -oL /tmp/$n $(cat $n.args 2>/dev/null) < $inn > $n.out 2>/dev/null; echo $? > $n.rc
   fi
 done`;
   execFileSync("docker", ["run", "--rm", "-v", `${dir}:/src`, "-w", "/src", "gcc:14", "sh", "-c", skript], { stdio: "inherit" });
@@ -179,6 +184,16 @@ done`;
     if (err) { feil.push(`${n}: kompilerer ikke rent:\n${err}`); continue; }
     cut[n] = existsSync(join(dir, `${n}.out`)) ? readFileSync(join(dir, `${n}.out`), "utf8") : null;
   }
+}
+
+// ───────── C practice: løsningen må gi forventet utskrift og exit-status 0 ─────────
+for (const o of ovinger) {
+  const n = `ov-${o.id}`;
+  if (!(n in cut)) continue; // kompilerte ikke, allerede rapportert
+  const rc = readFileSync(join(dir, `${n}.rc`), "utf8").trim();
+  if (rc !== "0") feil.push(`${n}: exit-status ${rc}`);
+  if (cut[n] !== o.forventet) feil.push(`${n}: forventet ${JSON.stringify(o.forventet)}, fikk ${JSON.stringify(cut[n])}`);
+  if (!slugs.has(o.kapittel)) feil.push(`${n}: ukjent kapittel ${o.kapittel}`);
 }
 
 // ───────── sjekk hver fasit ─────────
@@ -217,7 +232,7 @@ for (const q of quiz) {
   sjekket++;
 }
 
-console.log(`${quiz.length} spørsmål, ${sjekket} fasiter regnet ut, ${cfiler.length} C-programmer kompilert og kjørt.`);
+console.log(`${quiz.length} spørsmål, ${sjekket} fasiter regnet ut, ${cfiler.length} C-programmer kompilert og kjørt (${ovinger.length} C practice).`);
 if (feil.length) {
   console.error(feil.join("\n"));
   process.exit(1);
