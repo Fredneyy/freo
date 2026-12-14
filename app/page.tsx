@@ -15,6 +15,13 @@ const emner: Emne[] = [
     eksamen: "2026-12-12T09:00:00+01:00",
     info: "Eksamen 12. desember 2026",
   },
+  {
+    href: "/idatt2202",
+    kode: "IDATT2202",
+    navn: "Operativsystemer",
+    eksamen: "2026-12-19T09:00:00+01:00",
+    info: "Eksamen 19. desember 2026",
+  },
 ];
 
 export default function Home() {
