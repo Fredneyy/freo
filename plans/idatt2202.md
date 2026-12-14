@@ -49,12 +49,24 @@ Slides fra 2018–2019 (flipped classroom med video), basert på **Anderson & Da
 | 4 Concurrency and threads | Lecture 4 (28 s.) | threading-exercises (pthreads, fork vs. tråd) | 4 |
 | 5 Synchronisation | Lecture 7 (51 s.) | synchronisation-exercises (mutex, condvar, semafor) | 5 |
 | 6 Multi-object sync + deadlock | Lecture 8 (41 s.) | – | 6 |
-| 7 Scheduling | **mangler** | cpu-scheduling-exercises (FIFO, SJF, RR, MLFQ) | 7 (+ OSTEP 8) |
+| 7 Scheduling | Lecture 9 (35 s.) | cpu-scheduling-exercises (FIFO, SJF, RR, MLFQ) | 7 (+ OSTEP 8) |
 | 8 Address translation | Lecture 5 (37 s.) | address-translation-exercises | 8 |
 | 9 Caching and VM | Lecture 6 (44 s.) | caching-and-virtual-memory-exercises (first touch, mmap, FIFO/LRU/MIN) | 9 |
 | 10 Storage | Lecture 10 (12 s.) | storage-systems-exercises (disk.py, fops.c) | 11–12 |
 | 11 File systems | 13-filesys (33 s.) | filesystems-exercises (ffs.py, fat.py) | 13 |
 | 12 Security | Lecture 12 (36 s.) | security-exercises (buffo.c, canary, ASLR) | Extra |
+
+### Canvas-filer (`c-filer/`)
+
+`threadHello-unsafe.c`, `mutex.c`/`no-mutex.c`, `cond.c`, `sem.c`/`sem2.c`. Kompilert med `gcc -Wall -Wextra -std=c17 -pthread`:
+
+- `threadHello-unsafe.c`: race på `bankbalance` (1000 tråder). `pthread_exit(100 + n)` er pekeraritmetikk på `void *` (GNU-utvidelse).
+- `mutex.c`/`no-mutex.c`: delt `counter` uten lås gir «Job 5 has finished» flere ganger.
+- `cond.c`: to tråder som veksler `1 a 2 b …` med condvar og `broadcast`. Trådfunksjonene mangler `return`.
+- `sem.c`: produsent/konsument der `stock_count` leses uten lås (race), og `<unistd.h>` mangler, så `sleep` gir feil i C17.
+- `sem2.c`: semafor initialisert til 1 brukt som mutex.
+
+Filene er gode som «finn feilen»-materiale. Våre egne snippets skrives på nytt som gyldig C17 og kopieres ikke.
 
 ### Tidligere eksamener (`tidligere-eksamen/`)
 
@@ -71,9 +83,15 @@ Slides fra 2018–2019 (flipped classroom med video), basert på **Anderson & Da
 
 ### Mangler
 
-- **Slides for scheduling** (trolig Lecture 9) og eventuelt Lecture 11. Scheduling bygges på øvingsarket og eksamenene.
-- **Canvas-filer** som øvingene viser til: `threadHello-unsafe.c`, `mutex.c`/`no-mutex.c`, `cond.c`, `sem.c`/`sem2.c`, `fops.c`, `fileread_multi.c` (`buffo.c` står i arket).
+- `fops.c` og `fileread_multi.c` fra Canvas (`buffo.c` står i arket). Lecture 11 finnes ikke; `13-filesys.pdf` dekker filsystemer.
 - **OSPP** (kursboka) finnes ikke i mappen.
+
+### Felle: «response time» har to definisjoner
+
+- Slides L9 og 2025H oppg. 12: *latency/response time = how long does a task take to complete* (altså turnaround).
+- Øvingsarket (OSTEP) og 2023H oppg. 17: *response time = time from arrival until it first runs*.
+
+Eksamen oppgir definisjonen når det gjelder tall. Quiz og guide må si hvilken definisjon som brukes.
 
 ## Temaer (slugs) og eksamensvekt
 
@@ -87,7 +105,7 @@ Vekt 1–5 styrer eksamensmodus. Poeng er summen over 2023H–2025H.
 | 4 | threads | Thread abstraction, pthreads, yield, cooperative vs. preemptive, TCB | L4 | OSPP 4 | 14 / 20 / 6 | 5 |
 | 5 | synchronisation | Races, locks, condvars, semaphores, spinlocks, Mesa/Hoare, barriers | L7 | OSPP 5 | 10 / 4 / 10 | 5 |
 | 6 | multi-object | Cache coherence, false sharing, MCS, RCU, deadlock, Banker's | L8 | OSPP 6 | 2 / 6 / 5 | 3 |
-| 7 | scheduling | FIFO, SJF, RR (quantum), priority, MLFQ, metrics | – | OSPP 7 (+ OSTEP 8) | 12 / 4 / 3 | 4 |
+| 7 | scheduling | FIFO, SJF/SRTF, RR (quantum), MFQ, max-min fairness, affinity, metrics | L9 | OSPP 7 (+ OSTEP 8) | 12 / 4 / 3 | 4 |
 | 8 | address-translation | Base and bounds, segmentation, paging, multi-level, TLB, ASLR | L5 | OSPP 8 | 0 / 17 / 14 | 5 |
 | 9 | caching-vm | Locality, write-through/back, demand paging, COW, zero-on-ref, MIN/FIFO/LRU/Clock, working set | L6 | OSPP 9 | 9 / 0 / 19 | 5 |
 | 10 | storage | Disk/flash, seek/rotation/transfer, FIFO/SSTF, file API, fsync | L10 | OSPP 11–12 | 2 / 0 / 0 | 2 |
