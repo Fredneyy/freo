@@ -6,6 +6,7 @@ import { deler, finnKapittel, kapitler } from "@/content/exph0600/kapitler";
 import { personer } from "@/content/exph0600/personer";
 import { sammenligninger } from "@/content/exph0600/sammenligninger";
 import { Avsnitt } from "../../Avsnitt";
+import { Figurer } from "@/app/Figur";
 import { diagrammer } from "./diagrammer";
 
 // Alle kapitler er forhåndsrendret. params avventes utenfor Suspense slik at ukjente slugs gir ekte 404-status.
@@ -56,13 +57,7 @@ export default async function KapittelSide({ params }: PageProps<"/exph0600/pens
         <div><Avsnitt tekst={k.kjerne} /></div>
       </section>
 
-      {diagrammer[k.slug]?.map((d) => (
-        <figure key={d.tittel} className="space-y-4 rounded-xl border border-zinc-200 p-4 sm:p-5 dark:border-zinc-800">
-          <h2 className="font-semibold">{d.tittel}</h2>
-          {d.figur}
-          {d.tekst && <figcaption className="text-sm text-zinc-600 dark:text-zinc-400">{d.tekst}</figcaption>}
-        </figure>
-      ))}
+      <Figurer liste={diagrammer[k.slug]} />
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Nøkkelbegreper</h2>

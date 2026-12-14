@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { deler, finnTema, hailperinLenke, temaer } from "@/content/idatt2202/temaer";
 import { Avsnitt } from "../../Avsnitt";
 import Kode from "../../Kode";
+import { Figurer } from "@/app/Figur";
+import { diagrammer } from "./diagrammer";
 
 // Alle temaer er forhåndsrendret. params avventes utenfor Suspense slik at ukjente slugs gir ekte 404-status.
 export const instant = false;
@@ -63,6 +65,8 @@ export default async function TemaSide({ params }: PageProps<"/idatt2202/tema/[s
           <Avsnitt tekst={t.kjerne} />
         </div>
       </section>
+
+      <Figurer liste={diagrammer[t.slug]} />
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Begreper</h2>

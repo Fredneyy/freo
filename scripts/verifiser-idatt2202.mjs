@@ -232,6 +232,27 @@ for (const q of quiz) {
   sjekket++;
 }
 
+// ───────── figurer: tabeller og tidslinjer må stemme med simulatorene ─────────
+{
+  const f = await import("../content/idatt2202/figurdata.ts");
+  for (const pol of ["FIFO", "LRU", "MIN"]) {
+    const n = f.sidetabell(f.SIDEREFS, 3, pol).filter((s) => s.feil).length;
+    if (n !== sidefeil(f.SIDEREFS, 3, pol)) feil.push(`figur ${pol}: ${n} feil, simulator ${sidefeil(f.SIDEREFS, 3, pol)}`);
+  }
+  const sjekkGantt = (liste, jobber) => {
+    for (const g of liste) {
+      const pol = g.navn.startsWith("RR") ? "RR" : g.navn;
+      const sim = planlegg({ pol, jobber: jobber.map(([j, len]) => [j, 0, len]), q: Number(g.navn.split("= ")[1]) || 1 });
+      const s = f.snitt(g, jobber);
+      if (tall(s.turnaround) !== sim.turnaround || tall(s.respons) !== sim.respons || tall(s.vent) !== sim.vent)
+        feil.push(`figur ${g.navn}: ${JSON.stringify(s)} mot simulator ${JSON.stringify(sim)}`);
+      if (g.segmenter.some(([, a, b], i) => b <= a || (i && g.segmenter[i - 1][2] !== a))) feil.push(`figur ${g.navn}: hull i tidslinjen`);
+    }
+  };
+  sjekkGantt(f.ganttOving, f.JOBBER_OVING);
+  sjekkGantt(f.gantt2023, f.JOBBER_2023);
+}
+
 console.log(`${quiz.length} spørsmål, ${sjekket} fasiter regnet ut, ${cfiler.length} C-programmer kompilert og kjørt (${ovinger.length} C practice).`);
 if (feil.length) {
   console.error(feil.join("\n"));
