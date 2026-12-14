@@ -2949,3 +2949,18 @@ int main(void) {
     forklaring: "Builds on the security exercise and Hailperin 11.5 (cited in the topic guide). The rewritten program compiles with -Wall -Wextra -Werror.",
   },
 ];
+
+/** Normaliserer et svar før sammenligning: små bokstaver, komma som desimaltegn, «0x» valgfritt,
+ *  luft samlet per linje og tomme linjer fjernet. Brukes både av quizen og av verifiseringsscriptet. */
+export const norm = (s: string) =>
+  s
+    .trim()
+    .toLowerCase()
+    .replace(/,/g, ".")
+    .replace(/\b0x(?=[0-9a-f])/g, "")
+    .split("\n")
+    .map((l) => l.trim().replace(/\s+/g, " "))
+    .filter(Boolean)
+    .join("\n");
+
+export const feltRiktig = (input: string, svar: string[]) => svar.some((s) => norm(s) === norm(input));

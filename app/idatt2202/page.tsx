@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { temaer } from "@/content/idatt2202/temaer";
 import Nedtelling from "./Nedtelling";
+import SvakeOmrader from "./SvakeOmrader";
 
 export const metadata: Metadata = { title: "IDATT2202 Operativsystemer" };
+
+const titler = Object.fromEntries(temaer.map((t) => [t.slug, t.tittel]));
 
 const HAILPERIN = "https://archive.org/download/osm-rev1.2/osm-rev1.2.pdf";
 
@@ -10,7 +14,7 @@ const HAILPERIN = "https://archive.org/download/osm-rev1.2/osm-rev1.2.pdf";
 const seksjoner: { href?: string; tittel: string; tekst: string }[] = [
   { href: "/idatt2202/tema", tittel: "Temaer", tekst: "Øvingsguide per tema på engelsk: begreper, eksamensfeller, syscalls og libc-funksjoner med man-seksjon." },
   { tittel: "Eksamensguide", tekst: "Oppgavetypene, tidsbruk og leseplan frem til eksamen." },
-  { tittel: "Quiz", tekst: "Flervalg, oppgaver med eksakt fasit (output, adresser, page faults, scheduling) og langsvar med modellsvar." },
+  { href: "/idatt2202/quiz", tittel: "Quiz", tekst: "Flervalg, oppgaver med eksakt fasit (output, adresser, page faults, scheduling) og langsvar med modellsvar." },
   { tittel: "C practice", tekst: "Små programmer du skriver og kompilerer selv med gcc og man-sidene. Løsningsforslag på forespørsel." },
   { tittel: "Eksamensmodus", tekst: "Blandet sett med ca. 40 % flervalg, 30 % auto-rettet og 30 % langsvar, med klokke." },
 ];
@@ -47,6 +51,8 @@ export default function Idatt2202() {
           ),
         )}
       </section>
+
+      <SvakeOmrader titler={titler} />
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Eksamen</h2>

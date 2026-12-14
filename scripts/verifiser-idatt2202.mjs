@@ -9,7 +9,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const { quiz } = await import("../content/idatt2202/quiz.ts");
+const { quiz, norm } = await import("../content/idatt2202/quiz.ts");
 const { temaer } = await import("../content/idatt2202/temaer.ts");
 const ovinger = existsSync(new URL("../content/idatt2202/ovinger.ts", import.meta.url))
   ? (await import("../content/idatt2202/ovinger.ts")).ovinger
@@ -17,15 +17,6 @@ const ovinger = existsSync(new URL("../content/idatt2202/ovinger.ts", import.met
 
 const feil = [];
 const slugs = new Set(temaer.map((t) => t.slug));
-const norm = (s) =>
-  String(s)
-    .trim()
-    .toLowerCase()
-    .replace(/,/g, ".")
-    .split("\n")
-    .map((l) => l.trim().replace(/\s+/g, " "))
-    .filter(Boolean)
-    .join("\n");
 const tall = (x) => String(Math.round(x * 100) / 100);
 
 // ───────── simulatorer ─────────
